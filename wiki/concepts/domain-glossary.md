@@ -13,5 +13,6 @@ Shared product terms used in UI and `src/lib/types.ts`. API persistence details:
 | **TCC** | Travel creator console flows under `/login/tcc` and related studio paths. |
 | **Storefront** | Creator commerce surface (posts, purchases). |
 | **Trip** | Traveler trip planning / saved journey UX under `/trips`. |
+| **Listing** | Affiliate stay or activity from `GET /listings/nearby`, rendered by `components/nearby-listings.tsx` at the bottom of `SpotSheet` (so it appears from story spot lists and itinerary spot blocks). Hidden for locked, rental and position-less spots. Cards are marked Partner; taps go through `GET /r/listings/:id/book`. |
 
 When adding terms, link to the module page under `wiki/modules/` once it exists.

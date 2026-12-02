@@ -14,6 +14,7 @@ import { formatCost, formatDuration, formatInr } from "@/lib/format";
 import { unpackDescription } from "@/lib/spot-copy";
 import type { Spot } from "@/lib/types";
 import { MarkControls } from "@/components/mark-controls";
+import { NearbyListings } from "@/components/nearby-listings";
 
 const PinMap = dynamic(
   () => import("@/components/maps").then((mod) => mod.PinMap),
@@ -166,6 +167,7 @@ export function SpotSheet({
                         ),
                       )}
                     </div>
+                    {open ? <NearbyListings spot={spot} surface="spot_sheet" /> : null}
                   </>
                 )}
               </div>

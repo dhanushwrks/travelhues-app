@@ -13,3 +13,7 @@ Deals list: origin filter and sort bottom sheets, paginated API, compact cards; 
 ## [2026-10-02] update | Explore hues and flight deals seed
 
 Explore Hues row uses country filter again; flight deals contract notes API auto-seed (5 origins per destination, default Hues).
+
+## [2026-12-04] feature | Nearby affiliate listings in spot sheet
+
+`SpotSheet` now shows "Similar stays nearby" / "Things to do nearby" carousels (`src/lib/listings.ts`, `src/components/nearby-listings.tsx`). Stay spots lead with stays, activity spots with activities, other spots with stays. Impressions are posted once per sheet open.
