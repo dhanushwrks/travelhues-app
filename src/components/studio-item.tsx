@@ -168,7 +168,7 @@ function ViewHeader({ href, editHref }: { href: string; editHref: string }) {
   return (
     <header className="relative flex items-center justify-center px-5 pt-6">
       <BackLink href={href} className="absolute left-5" />
-      <Image src="/travelhues-logo.png" alt="Travelhues" width={374} height={102} className="h-12 w-fit" />
+      <Image src="/travelhues-logo.png" alt="Travelhues" width={695} height={177} className="h-12 w-fit" />
       <Link
         href={editHref}
         aria-label="Edit"

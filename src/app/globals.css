@@ -118,16 +118,331 @@
   --sidebar-ring: oklch(0.556 0 0);
 }
 
+:root {
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --shadow-soft: 0 1px 2px rgba(18, 35, 42, 0.04), 0 8px 24px rgba(18, 35, 42, 0.06);
+  --shadow-lift: 0 2px 4px rgba(18, 35, 42, 0.05), 0 18px 40px rgba(18, 35, 42, 0.14);
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
   body {
     @apply bg-background text-foreground;
+    -webkit-tap-highlight-color: transparent;
+    text-rendering: optimizeLegibility;
   }
   html {
     @apply font-sans;
     color-scheme: only light;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--primary) 22%, transparent);
+  }
+
+  /* Every interactive control eases between states instead of snapping. */
+  :where(a, button, input, select, textarea, summary, [role="button"]) {
+    transition-property: color, background-color, border-color, box-shadow, opacity, scale, translate, rotate;
+    transition-duration: 200ms;
+    transition-timing-function: var(--ease-smooth);
+  }
+  :where(button:not(:disabled), [role="button"], summary) {
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  :where(button:disabled) {
+    cursor: not-allowed;
+  }
+  /* Tactile press feedback on touch and mouse. */
+  :where(button:not(:disabled):active, [role="button"]:active) {
+    scale: 0.97;
+    transition-duration: 90ms;
+  }
+  :where(a, button, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+  :where(input:not([type="checkbox"], [type="radio"], [type="file"]), textarea) {
+    -webkit-appearance: none;
+    appearance: none;
+  }
+}
+
+/* Form controls glow in the brand colour while focused. */
+:where(input, textarea, select):not([type="checkbox"], [type="radio"], [type="file"]):focus-visible {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--primary) 14%, transparent);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :where(input, textarea, select):not(:focus-visible, :disabled):hover {
+    border-color: color-mix(in oklab, var(--foreground) 28%, var(--border));
+  }
+}
+
+/* Slim, quiet scrollbars. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in oklab, var(--foreground) 22%, transparent) transparent;
+}
+
+/* ───────────────────────── Motion system ───────────────────────── */
+
+@keyframes th-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes th-fade-up {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}
+
+@keyframes th-scale-in {
+  from {
+    opacity: 0;
+    scale: 0.94;
+  }
+}
+
+@keyframes th-pop {
+  0% {
+    scale: 0.6;
+    opacity: 0;
+  }
+  60% {
+    scale: 1.12;
+    opacity: 1;
+  }
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes th-step-forward {
+  from {
+    opacity: 0;
+    translate: 28px 0;
+  }
+}
+
+@keyframes th-step-back {
+  from {
+    opacity: 0;
+    translate: -28px 0;
+  }
+}
+
+@keyframes th-shake {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  20% {
+    translate: -6px 0;
+  }
+  40% {
+    translate: 5px 0;
+  }
+  60% {
+    translate: -3px 0;
+  }
+  80% {
+    translate: 2px 0;
+  }
+}
+
+@keyframes th-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes th-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes th-ring {
+  0% {
+    scale: 0.8;
+    opacity: 0.55;
+  }
+  100% {
+    scale: 1.9;
+    opacity: 0;
+  }
+}
+
+@keyframes th-confetti {
+  0% {
+    opacity: 0;
+    translate: 0 0;
+    rotate: 0deg;
+    scale: 0.4;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    translate: var(--dx, 0px) var(--dy, 90px);
+    rotate: var(--rot, 180deg);
+    scale: 1;
+  }
+}
+
+@keyframes th-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -6px;
+  }
+}
+
+@keyframes th-drift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(var(--mx, 24px), var(--my, -18px), 0) scale(1.08);
+  }
+}
+
+@keyframes th-menu-in {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+    scale: 0.9;
+  }
+}
+
+/* One-shot entrance helpers. `backwards` keeps the element hidden during any delay. */
+.anim-fade-in {
+  animation: th-fade-in 360ms var(--ease-out-quart) backwards;
+}
+.anim-fade-up {
+  animation: th-fade-up 520ms var(--ease-out-expo) backwards;
+}
+.anim-scale-in {
+  animation: th-scale-in 380ms var(--ease-out-expo) backwards;
+}
+.anim-pop {
+  animation: th-pop 520ms var(--ease-spring) backwards;
+}
+.anim-menu-in {
+  animation: th-menu-in 280ms var(--ease-spring) backwards;
+  animation-delay: calc(var(--i, 0) * 45ms);
+  transform-origin: bottom center;
+}
+.anim-shake {
+  animation: th-shake 420ms var(--ease-smooth);
+}
+.anim-float {
+  animation: th-float 3.6s ease-in-out infinite;
+}
+.anim-step-forward {
+  animation: th-step-forward 420ms var(--ease-out-expo) backwards;
+}
+.anim-step-back {
+  animation: th-step-back 420ms var(--ease-out-expo) backwards;
+}
+
+/* Staggered reveal: set `--i` (0, 1, 2…) per element. */
+.reveal {
+  animation: th-fade-up 640ms var(--ease-out-expo) backwards;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+
+/* Route change: every page eases in. */
+.page-enter {
+  animation: th-fade-up 380ms var(--ease-out-expo) backwards;
+}
+.page-enter-fade {
+  animation: th-fade-in 300ms var(--ease-out-quart) backwards;
+}
+
+/* Cards and tiles: soft lift on hover-capable devices, squish on press. */
+.lift {
+  transition:
+    translate 320ms var(--ease-out-expo),
+    box-shadow 320ms var(--ease-out-expo),
+    scale 160ms var(--ease-smooth);
+}
+.lift:active {
+  scale: 0.985;
+  transition-duration: 90ms;
+}
+.lift-img img,
+.lift-img video {
+  transition: scale 700ms var(--ease-out-expo);
+}
+@media (hover: hover) and (pointer: fine) {
+  .lift:hover {
+    translate: 0 -4px;
+    box-shadow: var(--shadow-lift);
+  }
+  .lift:hover .lift-img img,
+  .lift:hover .lift-img video {
+    scale: 1.06;
+  }
+}
+
+/* Shimmering placeholder blocks. */
+.skeleton {
+  background-image: linear-gradient(
+    100deg,
+    color-mix(in oklab, var(--muted) 100%, transparent) 30%,
+    color-mix(in oklab, var(--card) 100%, #fff) 50%,
+    color-mix(in oklab, var(--muted) 100%, transparent) 70%
+  );
+  background-size: 200% 100%;
+  animation: th-shimmer 1.6s linear infinite;
+}
+
+/* Ambient glow blobs behind hero and onboarding surfaces. */
+.glow-blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(48px);
+  pointer-events: none;
+  animation: th-drift 9s ease-in-out infinite alternate;
+}
+
+/* Animated check mark used on completion screens. */
+.check-draw path {
+  stroke-dasharray: 32;
+  stroke-dashoffset: 32;
+  animation: th-draw 520ms 260ms var(--ease-out-quart) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
 

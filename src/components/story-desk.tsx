@@ -58,7 +58,7 @@ export function StoryDesk({ storyId, initialTab }: { storyId: string; initialTab
       {trip ? (
         <div className="relative flex items-center justify-center px-5 pt-6">
           <BackLink href={home} label="My plans" className="absolute left-5" />
-          <Image src="/travelhues-logo.png" alt="Travelhues" width={374} height={102} className="h-12 w-fit" />
+          <Image src="/travelhues-logo.png" alt="Travelhues" width={695} height={177} className="h-12 w-fit" />
         </div>
       ) : (
         <div className="flex items-center gap-3 px-5 pt-5">

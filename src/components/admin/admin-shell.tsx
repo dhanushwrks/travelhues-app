@@ -70,7 +70,7 @@ export function AdminShell({
     <div className="flex h-dvh w-full overflow-clip bg-background text-foreground">
       <aside className="hidden h-full w-60 shrink-0 flex-col border-r border-border bg-card px-3 py-5 md:flex">
         <Link href="/admin" className="px-2">
-          <Image src="/travelhues-logo.png" alt="Travelhues" width={374} height={102} className="h-8 w-auto" />
+          <Image src="/travelhues-logo.png" alt="Travelhues" width={695} height={177} className="h-8 w-auto" />
           <span className="mt-1 block px-0.5 text-[11px] font-medium tracking-wide text-muted-foreground uppercase">
             Platform admin
           </span>
@@ -134,7 +134,7 @@ export function AdminShell({
 
       <div className="flex min-h-0 min-w-0 flex-1 flex-col">
         <header className="flex items-center gap-2 border-b border-border bg-card px-4 py-3 md:hidden">
-          <Image src="/travelhues-logo.png" alt="Travelhues" width={374} height={102} className="h-7 w-auto" />
+          <Image src="/travelhues-logo.png" alt="Travelhues" width={695} height={177} className="h-7 w-auto" />
           <span className="text-xs font-medium text-muted-foreground">Admin</span>
           <button type="button" onClick={signOut} className="ml-auto text-sm text-primary">
             Sign out

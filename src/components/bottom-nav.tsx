@@ -3,8 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { Compass, LayoutGrid, Luggage, PenLine, Play, Plus, Search, Store, UserRound } from "lucide-react";
-import { useState } from "react";
+import { Compass, LayoutGrid, Luggage, PenLine, Play, Plus, Search, Store, UserRound, type LucideIcon } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 
 const travelerItems = [
   {
@@ -111,7 +111,7 @@ export function AppNav({
     return (
       <nav className="hidden h-full w-56 shrink-0 flex-col bg-card px-3 py-6 md:flex">
         <Link href={role === "tcc" ? "/storefront" : "/"} className="px-3">
-          <Image src="/travelhues-logo.png" alt="Travelhues" width={374} height={102} className="h-8 w-auto" />
+          <Image src="/travelhues-logo.png" alt="Travelhues" width={695} height={177} className="h-8 w-auto" />
         </Link>
         <ul className="mt-8 grid gap-1">
           {items.map((item) => {
@@ -129,11 +129,23 @@ export function AppNav({
                 <Link
                   href={item.href}
                   aria-current={selected ? "page" : undefined}
-                  className={`flex h-11 items-center gap-3 rounded-2xl px-3 text-sm font-medium ${
-                    selected ? "bg-primary/10 text-primary" : "text-muted-foreground"
+                  className={`group/nav relative flex h-11 items-center gap-3 rounded-2xl px-3 text-sm font-medium transition-[background-color,color,translate] duration-300 ${
+                    selected
+                      ? "bg-primary/10 text-primary"
+                      : "text-muted-foreground hover:translate-x-0.5 hover:bg-secondary hover:text-foreground"
                   }`}
                 >
-                  <Icon className="size-5" />
+                  <span
+                    aria-hidden
+                    className={`absolute top-1/2 left-0 h-5 w-1 -translate-y-1/2 rounded-full bg-primary transition-[opacity,scale] duration-300 ${
+                      selected ? "scale-y-100 opacity-100" : "scale-y-0 opacity-0"
+                    }`}
+                  />
+                  <Icon
+                    className={`size-5 transition-transform duration-300 [transition-timing-function:var(--ease-spring)] ${
+                      selected ? "scale-110" : "group-hover/nav:scale-110"
+                    }`}
+                  />
                   {item.label}
                 </Link>
               </li>
@@ -178,11 +190,11 @@ export function AppNav({
                     <Link
                       href={item.href}
                       aria-current={selected ? "page" : undefined}
-                      className={`flex h-12 flex-col items-center justify-center gap-0.5 text-[11px] font-medium ${
+                      className={`relative flex h-12 flex-col items-center justify-center gap-0.5 text-[11px] font-medium ${
                         selected ? "text-primary" : "text-muted-foreground"
                       }`}
                     >
-                      <Icon className="size-5" />
+                      <BarIcon icon={Icon} selected={selected} />
                       {item.label}
                     </Link>
                   </li>
@@ -207,9 +219,12 @@ export function AppNav({
                       href={item.href}
                       aria-label={item.label}
                       aria-current={selected ? "page" : undefined}
-                      className="absolute top-0 left-1/2 grid size-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-primary text-primary-foreground shadow-[0_8px_20px_rgba(225,46,47,0.35)] ring-4 ring-background"
+                      className="absolute top-0 left-1/2 grid size-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-primary text-primary-foreground shadow-[0_8px_20px_rgba(225,46,47,0.35)] ring-4 ring-background transition-[box-shadow,scale] duration-300 hover:shadow-[0_12px_28px_rgba(225,46,47,0.5)] active:scale-90"
                     >
-                      <Icon className="size-6 fill-current" />
+                      {selected ? (
+                        <span aria-hidden className="absolute inset-0 rounded-full bg-primary/40 motion-safe:animate-[th-ring_2.4s_var(--ease-out-quart)_infinite]" />
+                      ) : null}
+                      <Icon className="relative size-6 fill-current" />
                     </Link>
                     <span className="block h-12" aria-hidden />
                   </li>
@@ -220,11 +235,11 @@ export function AppNav({
                   <Link
                     href={item.href}
                     aria-current={selected ? "page" : undefined}
-                    className={`flex h-12 flex-col items-center justify-center gap-0.5 text-[11px] font-medium ${
+                    className={`relative flex h-12 flex-col items-center justify-center gap-0.5 text-[11px] font-medium ${
                       selected ? "text-primary" : "text-muted-foreground"
                     }`}
                   >
-                    <Icon className="size-5" />
+                    <BarIcon icon={Icon} selected={selected} />
                     {item.label}
                   </Link>
                 </li>
@@ -235,9 +250,57 @@ export function AppNav({
   );
 }
 
+const createOptions = [
+  { href: "/storefront/new", label: "Post" },
+  { href: "/hues/new", label: "Short" },
+  { href: "/studio/new", label: "Story" },
+] as const;
+
+/** Closes a popover on outside press or Escape. */
+function useDismiss(open: boolean, onClose: () => void) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    function onPointer(event: PointerEvent) {
+      if (ref.current && !ref.current.contains(event.target as Node)) onClose();
+    }
+    function onKey(event: KeyboardEvent) {
+      if (event.key === "Escape") onClose();
+    }
+    document.addEventListener("pointerdown", onPointer);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onPointer);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open, onClose]);
+  return ref;
+}
+
+function BarIcon({ icon: Icon, selected }: { icon: LucideIcon; selected: boolean }) {
+  return (
+    <span className="relative grid place-items-center">
+      {/* Keyed on selection so the icon pops each time it becomes active. */}
+      <Icon
+        key={selected ? "on" : "off"}
+        className={`size-5 transition-transform duration-300 [transition-timing-function:var(--ease-spring)] ${
+          selected ? "-translate-y-0.5 anim-pop" : ""
+        }`}
+      />
+      <span
+        aria-hidden
+        className={`absolute -bottom-1.5 h-1 w-1 rounded-full bg-primary transition-[opacity,scale] duration-300 ${
+          selected ? "scale-100 opacity-100" : "scale-0 opacity-0"
+        }`}
+      />
+    </span>
+  );
+}
+
 function RailCreate() {
   const router = useRouter();
   const [open, setOpen] = useState(false);
+  const ref = useDismiss(open, () => setOpen(false));
 
   function choose(href: string) {
     setOpen(false);
@@ -245,40 +308,40 @@ function RailCreate() {
   }
 
   return (
-    <div className="relative">
+    <div className="relative" ref={ref}>
       <button
         type="button"
         aria-expanded={open}
+        aria-haspopup="menu"
         aria-label={open ? "Close" : "Create"}
         onClick={() => setOpen((value) => !value)}
-        className="flex h-11 w-full items-center gap-3 rounded-2xl px-3 text-sm font-medium text-muted-foreground"
+        className={`flex h-11 w-full items-center gap-3 rounded-2xl px-3 text-sm font-medium ${
+          open ? "bg-secondary text-foreground" : "text-muted-foreground hover:bg-secondary hover:text-foreground"
+        }`}
       >
-        <Plus className={`size-5 ${open ? "rotate-45" : ""}`} />
+        <Plus
+          className={`size-5 transition-transform duration-300 [transition-timing-function:var(--ease-spring)] ${
+            open ? "rotate-45" : ""
+          }`}
+        />
         Create
       </button>
       {open ? (
-        <div className="absolute top-full left-0 z-30 mt-1 grid w-full gap-1 rounded-2xl bg-card p-1 shadow-[0_8px_30px_rgba(18,35,42,0.12)] ring-1 ring-border">
-          <button
-            type="button"
-            onClick={() => choose("/storefront/new")}
-            className="rounded-xl px-3 py-2.5 text-left text-sm font-medium hover:bg-secondary"
-          >
-            Post
-          </button>
-          <button
-            type="button"
-            onClick={() => choose("/hues/new")}
-            className="rounded-xl px-3 py-2.5 text-left text-sm font-medium hover:bg-secondary"
-          >
-            Short
-          </button>
-          <button
-            type="button"
-            onClick={() => choose("/studio/new")}
-            className="rounded-xl px-3 py-2.5 text-left text-sm font-medium hover:bg-secondary"
-          >
-            Story
-          </button>
+        <div
+          role="menu"
+          className="anim-scale-in absolute top-full left-0 z-30 mt-1 grid w-full origin-top gap-1 rounded-2xl bg-card p-1 shadow-[0_8px_30px_rgba(18,35,42,0.12)] ring-1 ring-border"
+        >
+          {createOptions.map((option) => (
+            <button
+              key={option.href}
+              type="button"
+              role="menuitem"
+              onClick={() => choose(option.href)}
+              className="rounded-xl px-3 py-2.5 text-left text-sm font-medium hover:bg-secondary"
+            >
+              {option.label}
+            </button>
+          ))}
         </div>
       ) : null}
     </div>
@@ -288,6 +351,7 @@ function RailCreate() {
 function BarCreate() {
   const router = useRouter();
   const [open, setOpen] = useState(false);
+  const ref = useDismiss(open, () => setOpen(false));
 
   function choose(href: string) {
     setOpen(false);
@@ -295,40 +359,36 @@ function BarCreate() {
   }
 
   return (
-    <div className="absolute top-0 left-1/2 z-30 -translate-x-1/2 -translate-y-1/2">
+    <div ref={ref} className="absolute top-0 left-1/2 z-30 -translate-x-1/2 -translate-y-1/2">
       {open ? (
-        <div className="absolute bottom-full left-1/2 mb-3 grid w-36 -translate-x-1/2 gap-2">
-          <button
-            type="button"
-            onClick={() => choose("/storefront/new")}
-            className="rounded-full bg-card px-4 py-2.5 text-sm font-medium shadow-[0_8px_20px_rgba(18,35,42,0.12)] ring-1 ring-border"
-          >
-            Post
-          </button>
-          <button
-            type="button"
-            onClick={() => choose("/hues/new")}
-            className="rounded-full bg-card px-4 py-2.5 text-sm font-medium shadow-[0_8px_20px_rgba(18,35,42,0.12)] ring-1 ring-border"
-          >
-            Short
-          </button>
-          <button
-            type="button"
-            onClick={() => choose("/studio/new")}
-            className="rounded-full bg-card px-4 py-2.5 text-sm font-medium shadow-[0_8px_20px_rgba(18,35,42,0.12)] ring-1 ring-border"
-          >
-            Story
-          </button>
+        <div role="menu" className="absolute bottom-full left-1/2 mb-3 grid w-36 -translate-x-1/2 gap-2">
+          {createOptions.map((option, index) => (
+            <button
+              key={option.href}
+              type="button"
+              role="menuitem"
+              onClick={() => choose(option.href)}
+              style={{ "--i": createOptions.length - 1 - index } as React.CSSProperties}
+              className="anim-menu-in rounded-full bg-card px-4 py-2.5 text-sm font-medium shadow-[0_8px_20px_rgba(18,35,42,0.12)] ring-1 ring-border"
+            >
+              {option.label}
+            </button>
+          ))}
         </div>
       ) : null}
       <button
         type="button"
         aria-expanded={open}
+        aria-haspopup="menu"
         aria-label={open ? "Close" : "Create"}
         onClick={() => setOpen((value) => !value)}
-        className="grid size-14 place-items-center rounded-full bg-primary text-primary-foreground shadow-[0_8px_20px_rgba(225,46,47,0.35)] ring-4 ring-background"
+        className="grid size-14 place-items-center rounded-full bg-primary text-primary-foreground shadow-[0_8px_20px_rgba(225,46,47,0.35)] ring-4 ring-background hover:shadow-[0_12px_28px_rgba(225,46,47,0.5)]"
       >
-        <Plus className={`size-6 ${open ? "rotate-45" : ""}`} />
+        <Plus
+          className={`size-6 transition-transform duration-300 [transition-timing-function:var(--ease-spring)] ${
+            open ? "rotate-45" : ""
+          }`}
+        />
       </button>
     </div>
   );

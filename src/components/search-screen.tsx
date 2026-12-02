@@ -183,7 +183,7 @@ export function SearchScreen({
       <header>
         <div className="relative flex items-center justify-center px-5 pt-6">
           <BackLink href="/" label="Explore" className="absolute left-5" />
-          <Image src="/travelhues-logo.png" alt="Travelhues" width={374} height={102} className="h-12 w-fit" />
+          <Image src="/travelhues-logo.png" alt="Travelhues" width={695} height={177} className="h-12 w-fit" />
         </div>
         <div className="grid gap-3 px-5 pt-5">
           <label className="text-sm">

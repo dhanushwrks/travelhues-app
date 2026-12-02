@@ -46,12 +46,12 @@ const nextConfig: NextConfig = {
       },
       {
         protocol: "http",
-        hostname: "65.2.235.120",
+        hostname: "13.235.93.245",
         port: "4000",
       },
       {
         protocol: "https",
-        hostname: "65.2.235.120.sslip.io",
+        hostname: "13.235.93.245.sslip.io",
       },
     ],
   },

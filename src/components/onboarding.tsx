@@ -46,8 +46,8 @@ export function OnboardingScreen({
       <Image
         src="/travelhues-logo.png"
         alt="Travelhues"
-        width={374}
-        height={102}
+        width={695}
+        height={177}
         priority
         className="mx-auto h-12 w-fit"
       />

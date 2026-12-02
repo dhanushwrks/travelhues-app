@@ -42,8 +42,8 @@ export function CreatorStorefront({
         <Image
           src="/travelhues-logo.png"
           alt="Travelhues"
-          width={374}
-          height={102}
+          width={695}
+          height={177}
           priority
           className="h-10 w-auto"
         />

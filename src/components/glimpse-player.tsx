@@ -190,7 +190,7 @@ export function GlimpsePlayer({
     <div className="relative h-full w-full bg-foreground text-background">
       <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex items-center justify-center px-4 pt-3">
         <Link href="/" aria-label="Travelhues" className="pointer-events-auto rounded-full bg-background/95 px-3 py-1.5">
-          <Image src="/travelhues-logo.png" alt="" width={374} height={102} className="h-8 w-fit" />
+          <Image src="/travelhues-logo.png" alt="" width={695} height={177} className="h-8 w-fit" />
         </Link>
       </div>
       <button

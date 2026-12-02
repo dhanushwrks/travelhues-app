@@ -40,7 +40,7 @@ export function AdminLoginForm({ notice = "" }: { notice?: string }) {
     <div className="flex w-full flex-col">
       <div className="relative flex items-center justify-center px-5 pt-6">
         <BackLink href="/login" label="All sign-in options" className="absolute left-5" />
-        <Image src="/travelhues-logo.png" alt="Travelhues" width={374} height={102} className="h-10 w-fit" />
+        <Image src="/travelhues-logo.png" alt="Travelhues" width={695} height={177} className="h-10 w-fit" />
       </div>
       <div className="mx-auto w-full max-w-md px-5 pt-10 pb-16">
         <h1 className="font-display text-3xl">Admin sign in</h1>

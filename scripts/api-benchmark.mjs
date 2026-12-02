@@ -4,7 +4,7 @@
  * Usage: npm run api:benchmark
  * Optional: NEXT_PUBLIC_API_URL, BENCHMARK_SAMPLES (default 8)
  */
-const base = process.env.NEXT_PUBLIC_API_URL || "https://65.2.235.120.sslip.io";
+const base = process.env.NEXT_PUBLIC_API_URL || "https://13.235.93.245.sslip.io";
 const samples = Math.max(3, Number(process.env.BENCHMARK_SAMPLES) || 8);
 
 const paths = [

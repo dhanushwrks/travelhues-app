@@ -8,7 +8,7 @@ export function GuestTrips() {
   return (
     <div className="h-full overflow-y-auto px-5 pt-6 pb-10">
       <div className="mb-5 flex justify-center">
-        <Image src="/travelhues-logo.png" alt="Travelhues" width={374} height={102} className="h-12 w-fit" />
+        <Image src="/travelhues-logo.png" alt="Travelhues" width={695} height={177} className="h-12 w-fit" />
       </div>
       <div className="flex items-end justify-between gap-3">
         <h1 className="font-display text-3xl">My plans</h1>
