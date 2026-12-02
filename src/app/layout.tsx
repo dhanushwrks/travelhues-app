@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Sora } from "next/font/google";
 import { cookies } from "next/headers";
 
+import { AppAuthHandoff } from "@/components/app-auth-handoff";
 import { AppShell } from "@/components/app-shell";
 import { PwaRegister } from "@/components/pwa-register";
 import "./globals.css";
@@ -47,6 +48,13 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       className={`${sora.variable} h-dvh overflow-clip antialiased`}
     >
       <body className="h-dvh overflow-clip bg-background font-sans text-foreground">
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "if(location.hash.indexOf('access_token=')!==-1){location.replace('io.supabase.travelhues://login-callback/'+location.hash)}",
+          }}
+        />
+        <AppAuthHandoff />
         <PwaRegister />
         {role === "admin" ? (
           children
