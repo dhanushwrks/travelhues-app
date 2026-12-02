@@ -118,8 +118,10 @@ export function loadShortAds() {
 
 export async function loadShortAdsForFeed(): Promise<ShortAd[]> {
   const remote = await loadShortAds();
-  const parsed = normalizeShortAds(remote);
-  return parsed.length > 0 ? parsed : defaultShortAds;
+  // Ads are managed in the admin desk: an empty list means "no ads".
+  // Built-in ads are only a fallback when the API cannot be reached.
+  if (!Array.isArray(remote)) return defaultShortAds;
+  return normalizeShortAds(remote);
 }
 
 export async function loadEnabledCountries() {
