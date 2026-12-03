@@ -219,7 +219,10 @@ export default async function ExplorePage({
               View all
             </LoginGateButton>
           ) : (
-            <Link href="/creators" className="shrink-0 text-sm font-medium text-primary">
+            <Link
+              href={selected ? `/creators?country=${code}` : "/creators"}
+              className="shrink-0 text-sm font-medium text-primary"
+            >
               View all
             </Link>
           )}
@@ -246,7 +249,7 @@ export default async function ExplorePage({
             ) : (
               <li className="w-72 shrink-0 snap-start">
                 <Link
-                  href="/creators"
+                  href={selected ? `/creators?country=${code}` : "/creators"}
                   className="flex h-full min-h-56 items-center justify-center rounded-3xl border border-dashed border-foreground/25 px-6 text-center text-sm font-medium"
                 >
                   View all creators
