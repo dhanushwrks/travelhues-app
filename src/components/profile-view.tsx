@@ -4,6 +4,7 @@ import Link from "next/link";
 import { mediaUrl } from "@/lib/api";
 import { countryFlag, countryName } from "@/lib/countries";
 import type { Person } from "@/lib/profile";
+import { resolveCoverUrl } from "@/lib/stock-covers";
 import { ProfileMast } from "@/components/profile-mast";
 import { ReportControl } from "@/components/report-control";
 import { ShareProfileButton } from "@/components/share-profile-button";
@@ -41,7 +42,12 @@ export function ProfileView({
         className="mx-4"
         name={person.displayName}
         introVideoUrl={person.role === "tcc" ? person.introVideoUrl : undefined}
-        cover={person.coverUrl ? <UserPhoto src={mediaUrl(person.coverUrl)} className="absolute inset-0 size-full object-cover" /> : null}
+        cover={
+          <UserPhoto
+            src={resolveCoverUrl(person.coverUrl, person.username || person.displayName)}
+            className="absolute inset-0 size-full object-cover"
+          />
+        }
         avatar={person.avatarUrl ? <UserPhoto src={mediaUrl(person.avatarUrl)} className="absolute inset-0 size-full object-cover" /> : null}
       />
       <div className="px-5 pt-2">

@@ -18,8 +18,8 @@ export function ProfileMast({
   className?: string;
 }) {
   return (
-    <div className={`relative mt-4 pb-14 ${className}`}>
-      <div className="relative h-48 overflow-hidden rounded-[1.75rem] bg-secondary md:h-64">
+    <div className={`relative z-0 mt-4 pb-14 ${className}`}>
+      <div className="relative z-0 h-48 overflow-hidden rounded-[1.75rem] bg-secondary md:h-64">
         {cover}
       </div>
       {coverSlot ? <div className="absolute top-3 right-3 z-20">{coverSlot}</div> : null}

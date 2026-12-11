@@ -22,7 +22,7 @@ export function ProfileAvatar({
   const hasIntro = Boolean(src);
 
   return (
-    <div className="absolute bottom-0 left-4 z-10 size-28">
+    <div className="absolute bottom-0 left-4 z-30 size-28 drop-shadow-lg">
       {hasIntro ? (
         <button
           type="button"

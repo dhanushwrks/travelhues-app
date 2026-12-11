@@ -21,6 +21,7 @@ import {
   type MediaPost,
 } from "@/lib/mock/studio";
 import type { Person } from "@/lib/profile";
+import { resolveCoverUrl } from "@/lib/stock-covers";
 import { storyHref, type Story } from "@/lib/types";
 
 const worldCountries = 197;
@@ -55,7 +56,12 @@ export function Storefront({
         className="mx-4"
         name={person.displayName}
         introVideoUrl={person.introVideoUrl}
-        cover={person.coverUrl ? <UserPhoto src={mediaUrl(person.coverUrl)} className="absolute inset-0 size-full object-cover" /> : null}
+        cover={
+          <UserPhoto
+            src={resolveCoverUrl(person.coverUrl, person.username || person.displayName)}
+            className="absolute inset-0 size-full object-cover"
+          />
+        }
         avatar={person.avatarUrl ? <UserPhoto src={mediaUrl(person.avatarUrl)} className="absolute inset-0 size-full object-cover" /> : null}
       />
       <div className="px-5 pt-2">
