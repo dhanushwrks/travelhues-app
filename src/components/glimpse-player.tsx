@@ -8,6 +8,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { LoginPrompt } from "@/components/login-prompt";
 import { HuesAdSlide } from "@/components/hues-ad-slide";
 import { StreamingVideo } from "@/components/streaming-video";
+import { isSampleCreator } from "@/lib/sample-creators";
 import { apiBase, apiMessage, mediaUrl } from "@/lib/api";
 import { readCookie } from "@/lib/browser-session";
 import { linkHref, type Glimpse } from "@/lib/glimpse";
@@ -402,7 +403,10 @@ function GlimpseSlide({
           )}
         </Link>
         <div className="grid min-w-0 gap-2">
-          <p className="text-sm font-medium">@{glimpse.username}</p>
+          <p className="text-sm font-medium">
+            @{glimpse.username}
+            {isSampleCreator(glimpse.username) ? " (sample)" : ""}
+          </p>
           <p className="text-sm leading-5">{glimpse.caption}</p>
           {notice ? <p className="text-xs text-white/80">{notice}</p> : null}
           {glimpse.link ? (

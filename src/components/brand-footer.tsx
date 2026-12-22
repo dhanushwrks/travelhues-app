@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import { SocialIcon } from "@/components/social-links";
 import type { BrandLinks } from "@/lib/remote";
 
@@ -7,10 +9,6 @@ export function BrandFooter({ links }: { links: BrandLinks }) {
     { platform: "instagram", label: "Instagram", url: httpUrl(links.instagramUrl) },
     { platform: "youtube", label: "YouTube", url: httpUrl(links.youtubeUrl) },
   ].filter((item) => item.url);
-  const terms = httpUrl(links.termsUrl);
-  const policies = httpUrl(links.policiesUrl);
-
-  if (socials.length === 0 && !terms && !policies) return null;
 
   return (
     <footer className="flex shrink-0 flex-col items-center gap-3 px-5 pt-4 pb-6">
@@ -31,21 +29,17 @@ export function BrandFooter({ links }: { links: BrandLinks }) {
           ))}
         </ul>
       ) : null}
-      {terms || policies ? (
-        <p className="text-center text-xs text-muted-foreground">
-          {terms ? (
-            <a href={terms} target="_blank" rel="noreferrer" className="underline underline-offset-4">
-              Terms
-            </a>
-          ) : null}
-          {terms && policies ? <span aria-hidden> · </span> : null}
-          {policies ? (
-            <a href={policies} target="_blank" rel="noreferrer" className="underline underline-offset-4">
-              Policies
-            </a>
-          ) : null}
-        </p>
-      ) : null}
+      <p className="text-center text-sm text-muted-foreground">
+        <Link href="/terms" className="inline-block p-2 underline underline-offset-4">
+          Terms
+        </Link>
+        <Link href="/privacy" className="inline-block p-2 underline underline-offset-4">
+          Privacy
+        </Link>
+        <Link href="/about" className="inline-block p-2 underline underline-offset-4">
+          About
+        </Link>
+      </p>
     </footer>
   );
 }

@@ -17,3 +17,7 @@ Explore Hues row uses country filter again; flight deals contract notes API auto
 ## [2026-12-04] feature | Nearby affiliate listings in spot sheet
 
 `SpotSheet` now shows "Similar stays nearby" / "Things to do nearby" carousels (`src/lib/listings.ts`, `src/components/nearby-listings.tsx`). Stay spots lead with stays, activity spots with activities, other spots with stays. Impressions are posted once per sheet open.
+
+## [2026-12-22] feature | Public pages for partners
+
+Added about, contact, affiliate disclosure and thirteen draft guides; rewrote privacy and terms; site footer, sitemap and robots; "Sample profile" labels on seeded creators. The login footer now links to our own terms and privacy pages, not the addresses in settings. Details: [concepts/public-pages.md](concepts/public-pages.md).

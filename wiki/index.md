@@ -15,6 +15,7 @@ Catalog of compiled knowledge. Update on every ingest or new page.
 | Page | Summary |
 |------|---------|
 | [concepts/domain-glossary.md](concepts/domain-glossary.md) | Product terms (story, hue, studio, …) |
+| [concepts/public-pages.md](concepts/public-pages.md) | About, contact, disclosure, legal pages, guides and how a guide goes live |
 
 ## Sources (from raw / seed)
 

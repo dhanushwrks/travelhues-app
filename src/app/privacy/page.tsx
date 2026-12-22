@@ -1,33 +1,76 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
-import { BackLink } from "@/components/back-link";
+import { Bullets, InfoPage, Section, textLink } from "@/components/info-page";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
+  alternates: { canonical: "/privacy" },
 };
 
 export default function PrivacyPage() {
   return (
-    <div className="h-full overflow-y-auto">
-      <article className="mx-auto grid w-full max-w-md gap-4 px-5 pt-6 pb-10">
-        <div className="relative flex items-center justify-center">
-          <BackLink className="absolute left-0" />
-          <h1 className="font-display text-2xl">Privacy Policy</h1>
-        </div>
-        <p className="text-sm leading-6 text-muted-foreground">
-          This Privacy Policy is a placeholder while Travelhues finalizes its legal documents. We
-          collect account details you provide (such as name, email, and profile information), and
-          technical data needed to run sign-in, waitlist, and the app.
+    <InfoPage title="Privacy Policy" intro="What Travelhues keeps about you, why, and who else sees it. Last updated 22 December 2026.">
+      <Section title="What we keep">
+        <Bullets
+          items={[
+            "Your account: name, email or phone number, photo, home airport, and what you write on your profile.",
+            "Your trips: places, dates, who is coming, notes, bookings, booking codes, and the tickets you add.",
+            "What you save, follow and send in messages.",
+            "Creators: the details of your page, services and trips.",
+            "Partner links you tap: which partner, from which screen, for which trip, and when.",
+            "Technical records needed to run the service and stop misuse, such as your network address and errors.",
+          ]}
+        />
+      </Section>
+      <Section title="Why">
+        <p>
+          To plan your trip, keep your bookings in it, share it with the people you invite, keep
+          accounts safe, and find and fix problems. We do not sell your personal information.
         </p>
-        <p className="text-sm leading-6 text-muted-foreground">
-          We use this information to operate Travelhues, secure accounts, review creator requests,
-          and improve the product. We do not sell your personal information.
+      </Section>
+      <Section title="Who else sees it">
+        <Bullets
+          items={[
+            "People you invite to a trip see that trip, with its bookings and tickets.",
+            "Companies that run the service for us: Supabase and Amazon Web Services store data, Vercel hosts this website.",
+            "Google Maps finds places and routes.",
+            "Google’s Gemini answers when you ask the assistant, or when you ask us to read a ticket. It gets what you typed or the ticket you picked, at that moment only.",
+            "Anyone the law requires us to give it to.",
+          ]}
+        />
+      </Section>
+      <Section title="Partner links">
+        <p>
+          A partner’s page opens only when you tap it. The link carries your search, such as the
+          place, dates and number of people, and a random number. The partner cannot tell who you
+          are from that number. We can match it to your tap, so we know which trip or creator a
+          commission belongs to. Partners tell us that a booking was made and what we earned. On
+          their site, their own privacy policy and cookies apply. More on{" "}
+          <Link href="/affiliate-disclosure" className={textLink}>
+            how we earn
+          </Link>
+          .
         </p>
-        <p className="text-sm leading-6 text-muted-foreground">
-          You can ask to update or delete your account data through the Travelhues desk. This notice
-          may change; we will post updates on this page.
+      </Section>
+      <Section title="Cookies">
+        <p>This website uses cookies to keep you signed in and to remember what you have already seen as a guest.</p>
+      </Section>
+      <Section title="Your choices">
+        <Bullets
+          items={[
+            "Change your profile and trips at any time. Take a person off a trip, and they no longer see it.",
+            "Ask us for a copy of your data, or to correct or delete it.",
+          ]}
+        />
+        <p>
+          Write to us through the{" "}
+          <Link href="/contact" className={textLink}>
+            contact page
+          </Link>
+          . If this policy changes, the new version appears here with its date.
         </p>
-      </article>
-    </div>
+      </Section>
+    </InfoPage>
   );
 }

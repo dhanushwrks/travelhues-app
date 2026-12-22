@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { BookOpen, Globe2, MapPin, Route, type LucideIcon } from "lucide-react";
 
+import { SampleBadge } from "@/components/sample-badge";
 import { mediaUrl } from "@/lib/api";
 import { resolveCoverUrl } from "@/lib/stock-covers";
 
@@ -67,6 +68,7 @@ export function CreatorCard({
       <span className="relative z-10 grid gap-2 px-4 pt-10 pb-4 text-left">
         <span className="min-w-0">
           <span className="block truncate font-medium">{creator.displayName}</span>
+          <SampleBadge username={creator.username} />
           <span className="block text-sm text-muted-foreground">
             {creator.stories} {creator.stories === 1 ? "story" : "stories"}
           </span>
@@ -100,6 +102,7 @@ export function CreatorCard({
           {avatarRing}
           <span className="min-w-0">
             <span className="block truncate font-medium">{creator.displayName}</span>
+            <SampleBadge username={creator.username} />
             <span className="block text-sm text-muted-foreground">
               {creator.stories} {creator.stories === 1 ? "story" : "stories"}
             </span>

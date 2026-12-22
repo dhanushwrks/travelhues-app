@@ -4,6 +4,7 @@ import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
 
 import { DealStoryTracker } from "@/components/deal-story-tracker";
+import { SampleBadge } from "@/components/sample-badge";
 import { StoryBrowser } from "@/components/story-browser";
 import { StoryHero } from "@/components/story-hero";
 import { ReportControl } from "@/components/report-control";
@@ -79,6 +80,7 @@ export default async function StoryPage({
         username={story.creator.username}
       />
       <div className="space-y-3 px-5 pt-2">
+        <SampleBadge username={story.creator.username} />
         <h1 className="font-display text-4xl md:text-5xl">{story.title}</h1>
         <p className="text-[15px] leading-6">{story.summary}</p>
         <ReportControl
