@@ -59,7 +59,7 @@ function ensureLoader() {
   maps.importLibrary = bootstrap;
 }
 
-function loadGoogleMaps() {
+export function loadGoogleMaps() {
   if (typeof window === "undefined") return Promise.resolve();
   if (window.google?.maps?.Map) return Promise.resolve();
   if (!apiKey) return Promise.reject(new Error("Missing Google Maps API key"));
@@ -282,7 +282,7 @@ const quietMapStyle: google.maps.MapTypeStyle[] = [
   { featureType: "water", elementType: "labels.text.fill", stylers: [{ color: "#6a7f90" }] },
 ];
 
-function quietMapOptions(options: google.maps.MapOptions): google.maps.MapOptions {
+export function quietMapOptions(options: google.maps.MapOptions): google.maps.MapOptions {
   return {
     styles: quietMapStyle,
     renderingType: google.maps.RenderingType.RASTER,

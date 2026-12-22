@@ -1,0 +1,30 @@
+# Explore pages
+
+The public side of the web app. A visitor can search a destination, read a trip on a map and open a creator's storefront. Anything that needs an account opens a pop-up about the app.
+
+| Path | What it shows |
+|------|---------------|
+| `/` | Signed out: the explore home. Signed in: the app home, as before |
+| `/itineraries`, `/itineraries/[slug]` | All trips, and one trip with its map, days, entry facts and questions |
+| `/places`, `/places/[slug]` | All places, and one place. `/places?q=` handles a search with no match |
+| `/creators/[username]` | A creator's storefront. `/creators` itself still needs sign-in |
+
+## Where the content comes from
+
+- Written trips, places, creators and entry facts: `src/lib/explore/{trips,places,creators,entry}.ts`.
+- Creator stories from the API join them in `load.ts`. An unfinished itinerary is left out. A sample creator shows only the longest one.
+- Thailand entry facts come from the API. Other countries link to official sites.
+- Drawings are made by `scripts/explore-art.mjs`. Edit the script and run it again; do not edit the SVG files.
+- Road paths for written trips are stored in `roads.json` (OpenStreetMap). API trips ask Google once a day per browser.
+
+## Rules
+
+- A partner link opens only after a tap, through the API redirect, with the disclosure next to it.
+- No reviews, ratings or prices are made up. A trip without reviews says so.
+- Sample creators carry the label, stay out of search engines, and are never named as a page's author in structured data. Trips that come from their API stories are also kept out.
+- "Get help from" a creator appears only when the API lists open services, which needs payments.
+
+## Settings
+
+- `NEXT_PUBLIC_SITE_URL`: the address used in canonical links and the sitemap.
+- `NEXT_PUBLIC_PLAY_STORE_URL`: when set, the pop-up links to Google Play. Until then it takes an email for a test invite.

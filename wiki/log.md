@@ -21,3 +21,7 @@ Explore Hues row uses country filter again; flight deals contract notes API auto
 ## [2026-12-22] feature | Public pages for partners
 
 Added about, contact, affiliate disclosure and thirteen draft guides; rewrote privacy and terms; site footer, sitemap and robots; "Sample profile" labels on seeded creators. The login footer now links to our own terms and privacy pages, not the addresses in settings. Details: [concepts/public-pages.md](concepts/public-pages.md).
+
+## [2026-12-22] feature | Public explore pages
+
+Signed-out home, itineraries, places and creator storefronts, with a map, partner booking and an app pop-up. The app navigation is hidden on these pages (`src/lib/explore/paths.ts`). Details: [concepts/explore-pages.md](concepts/explore-pages.md).
