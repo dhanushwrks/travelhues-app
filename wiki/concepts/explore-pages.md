@@ -15,6 +15,7 @@ The public side of the web app. A visitor can search a destination, read a trip 
 - Creator stories from the API join them in `load.ts`. An unfinished itinerary is left out. A sample creator shows only the longest one.
 - Thailand entry facts come from the API. Other countries link to official sites.
 - Drawings are made by `scripts/explore-art.mjs`. Edit the script and run it again; do not edit the SVG files.
+- `scripts/upload-trip-art.mjs` copies the place drawings to the public `trip-art` bucket as WebP, for the app. The web pages keep their own SVG files.
 - Road paths for written trips are stored in `roads.json` (OpenStreetMap). API trips ask Google once a day per browser.
 
 ## Rules

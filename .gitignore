@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# made by scripts/upload-trip-art.mjs
+/.trip-art/
