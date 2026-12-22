@@ -169,7 +169,8 @@ export function TripMap({ pins, roads, joined = true, active, onPick }: { pins: 
       map.setCenter(bounds.getCenter());
       map.setZoom(13);
     } else if (pins.length > 1) {
-      map.fitBounds(bounds, map.getDiv().clientHeight < 320 ? 44 : 72);
+      // On a small map, keep the pins clear of the note above and the button below.
+      map.fitBounds(bounds, map.getDiv().clientHeight < 320 ? { top: 58, bottom: 84, left: 36, right: 36 } : 72);
     }
     return () => {
       for (const pin of placed.current) pin.remove();
