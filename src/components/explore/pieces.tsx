@@ -1,7 +1,9 @@
 import Link from "next/link";
 
+import { AppButton } from "@/components/explore/actions";
 import { Face, Picture } from "@/components/explore/picture";
 import { SampleBadge } from "@/components/sample-badge";
+import { savePitch, takePitch } from "@/lib/explore/pitches";
 import type { ExploreCreator, PlaceCard, Question, Trip, TripCard } from "@/lib/explore/types";
 
 export const count = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
@@ -62,6 +64,18 @@ export function Places({ places }: { places: PlaceCard[] }) {
           </span>
         </Link>
       ))}
+    </div>
+  );
+}
+
+/** On a phone, the two things to do with a trip stay within reach of the thumb. */
+export function Dock({ trip }: { trip: Trip }) {
+  return (
+    <div className="dock">
+      <AppButton pitch={takePitch(trip)}>Use this trip</AppButton>
+      <AppButton pitch={savePitch(trip)} className="b w">
+        Save
+      </AppButton>
     </div>
   );
 }

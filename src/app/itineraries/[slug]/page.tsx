@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { AppButton } from "@/components/explore/actions";
-import { By, Card, count, Questions, StructuredData } from "@/components/explore/pieces";
+import { By, Card, count, Dock, Questions, StructuredData } from "@/components/explore/pieces";
 import { ExploreShell } from "@/components/explore/shell";
 import { TripView } from "@/components/explore/trip-view";
 import { SampleBadge } from "@/components/sample-badge";
@@ -61,7 +61,7 @@ export default async function ItineraryPage({ params }: Props) {
               <span>{nights}</span>
             </div>
           </div>
-          <div className="act">
+          <div className="act only-wide">
             <AppButton pitch={take}>Use this trip</AppButton>
             <AppButton pitch={savePitch(trip)} className="b w">
               Save
@@ -69,6 +69,7 @@ export default async function ItineraryPage({ params }: Props) {
           </div>
         </div>
       </div>
+      <Dock trip={trip} />
       <TripView trip={trip} roads={roadsOf(trip.slug)} centres={centresOf(trip)} take={take} />
       <section className="in p about">
         <div>
@@ -203,7 +204,7 @@ function graph(trip: Trip) {
       itinerary: {
         "@type": "ItemList",
         itemListElement: trip.days
-          .flatMap((day) => day.stops.filter((stop) => stop.lat !== undefined))
+          .flatMap((day) => day.stops.filter((stop) => !stop.locked && stop.lat !== undefined))
           .map((stop, index) => ({
             "@type": "ListItem",
             position: index + 1,

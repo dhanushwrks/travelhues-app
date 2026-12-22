@@ -1,16 +1,22 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import { loadGoogleMaps, quietMapOptions } from "@/components/maps";
 
-export type Pin = { id: string; label: string; name: string; sub: string; lat: number; lng: number; showName?: boolean };
+export type Pin = { id: string; label: string; name: string; sub: string; lat: number; lng: number; showName?: boolean; locked?: boolean };
 
-type Point = google.maps.LatLngLiteral;
-type Line = { path: Point[]; byRoad: boolean };
+export type Point = google.maps.LatLngLiteral;
+export type Line = { path: Point[]; byRoad: boolean };
 
-const red = "#c8321f";
-const blue = "#2b7fb8";
+export const red = "#c8321f";
+export const blue = "#2b7fb8";
+
+// Loaded on the first tap: Google counts every 3D map that opens.
+const TripMap3D = dynamic(() => import("@/components/explore/trip-map-3d").then((file) => file.TripMap3D), { ssr: false });
+
+const noLines: Line[] = [];
 
 const parse = (road: string): Point[] =>
   road.split(" ").map((pair) => {
@@ -61,7 +67,8 @@ function addPin(map: google.maps.Map, pin: Pin, onPick: (id: string) => void) {
   const button = document.createElement("button");
   button.type = "button";
   button.className = "pin";
-  button.setAttribute("aria-label", `${pin.name}, ${pin.sub}`);
+  button.setAttribute("aria-label", [pin.name, pin.sub].filter(Boolean).join(", "));
+  button.classList.toggle("shut", Boolean(pin.locked));
   const number = document.createElement("b");
   number.textContent = pin.label;
   const name = document.createElement("i");
@@ -84,6 +91,31 @@ function addPin(map: google.maps.Map, pin: Pin, onPick: (id: string) => void) {
   return { id: pin.id, button, position, remove: () => overlay.setMap(null) };
 }
 
+/** The ways between the pins. They are asked from Google only once `ready`, and only when we have no roads. */
+function useLines(pins: Pin[], roads: string[] | undefined, joined: boolean, ready: boolean) {
+  const [answer, setAnswer] = useState<{ pins: Pin[]; lines: Line[] } | null>(null);
+  const known = useMemo(() => {
+    if (!joined || pins.length < 2) return noLines;
+    if (!roads) return null;
+    return pins.slice(1).map((pin, index) => {
+      const from = { lat: pins[index].lat, lng: pins[index].lng };
+      const to = { lat: pin.lat, lng: pin.lng };
+      return roads[index] ? { path: [from, ...parse(roads[index]), to], byRoad: true } : { path: bend(from, to), byRoad: false };
+    });
+  }, [pins, roads, joined]);
+  useEffect(() => {
+    if (known || !ready) return;
+    let gone = false;
+    void findRoads(pins).then((lines) => {
+      if (!gone) setAnswer({ pins, lines });
+    });
+    return () => {
+      gone = true;
+    };
+  }, [known, ready, pins]);
+  return known ?? (answer?.pins === pins ? answer.lines : noLines);
+}
+
 /**
  * Numbered pins joined by the way between them. `roads` holds one path per gap
  * ("" for a way that is not a road). Without `roads`, Google is asked.
@@ -92,6 +124,8 @@ export function TripMap({ pins, roads, joined = true, active, onPick }: { pins: 
   const holder = useRef<HTMLDivElement>(null);
   const [map, setMap] = useState<google.maps.Map | null>(null);
   const [failed, setFailed] = useState(false);
+  const [depth, setDepth] = useState<"off" | "on" | "hidden" | "failed">("off");
+  const lines = useLines(pins, roads, joined, map !== null);
   const placed = useRef<ReturnType<typeof addPin>[]>([]);
   const pick = useRef(onPick);
   useEffect(() => {
@@ -128,30 +162,7 @@ export function TripMap({ pins, roads, joined = true, active, onPick }: { pins: 
 
   useEffect(() => {
     if (!map) return;
-    let gone = false;
-    const lines: google.maps.Polyline[] = [];
-    const draw = (found: Line[]) => {
-      if (gone) return;
-      for (const { path, byRoad } of found) {
-        for (const [strokeColor, strokeWeight] of [["#ffffff", 9], [byRoad ? red : blue, 5]] as const) {
-          lines.push(new google.maps.Polyline({ map, path, strokeColor, strokeWeight, clickable: false }));
-        }
-      }
-    };
     placed.current = pins.map((pin) => addPin(map, pin, (id) => pick.current(id)));
-    if (joined && pins.length > 1) {
-      if (roads) {
-        draw(
-          pins.slice(1).map((pin, index) => {
-            const from = { lat: pins[index].lat, lng: pins[index].lng };
-            const to = { lat: pin.lat, lng: pin.lng };
-            return roads[index] ? { path: [from, ...parse(roads[index]), to], byRoad: true } : { path: bend(from, to), byRoad: false };
-          }),
-        );
-      } else {
-        void findRoads(pins).then(draw);
-      }
-    }
     const bounds = new google.maps.LatLngBounds();
     for (const pin of pins) bounds.extend(pin);
     if (pins.length === 1) {
@@ -161,12 +172,20 @@ export function TripMap({ pins, roads, joined = true, active, onPick }: { pins: 
       map.fitBounds(bounds, map.getDiv().clientHeight < 320 ? 44 : 72);
     }
     return () => {
-      gone = true;
-      for (const line of lines) line.setMap(null);
       for (const pin of placed.current) pin.remove();
       placed.current = [];
     };
-  }, [map, pins, roads, joined]);
+  }, [map, pins]);
+
+  useEffect(() => {
+    if (!map) return;
+    const drawn = lines.flatMap(({ path, byRoad }) =>
+      ([["#ffffff", 9], [byRoad ? red : blue, 5]] as const).map(([strokeColor, strokeWeight]) => new google.maps.Polyline({ map, path, strokeColor, strokeWeight, clickable: false })),
+    );
+    return () => {
+      for (const line of drawn) line.setMap(null);
+    };
+  }, [map, lines]);
 
   useEffect(() => {
     for (const pin of placed.current) {
@@ -178,7 +197,21 @@ export function TripMap({ pins, roads, joined = true, active, onPick }: { pins: 
 
   return (
     <>
-      <div ref={holder} className="canvas" />
+      <div ref={holder} className="canvas" inert={depth === "on"} />
+      {depth === "on" || depth === "hidden" ? (
+        <TripMap3D pins={pins} lines={lines} active={active} hidden={depth === "hidden"} onPick={onPick} onFail={() => setDepth("failed")} />
+      ) : null}
+      {map && !failed && pins.length > 0 ? (
+        <div className="depth">
+          {depth === "failed" ? (
+            <p role="status">3D is not available on this device.</p>
+          ) : (
+            <button type="button" aria-pressed={depth === "on"} onClick={() => setDepth(depth === "on" ? "hidden" : "on")}>
+              {depth === "on" ? "Flat map" : "See it in 3D"}
+            </button>
+          )}
+        </div>
+      ) : null}
       {failed ? <p className="no-map">The map is not loading right now. The stops are listed next to it.</p> : null}
     </>
   );

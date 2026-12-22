@@ -93,7 +93,7 @@ export const writtenTrips: WrittenTrip[] = [
       {
         place: "Kyoto",
         title: "Bullet train to Kyoto",
-        summary: "Gion at dusk",
+        summary: "Wooden streets at dusk",
         text: "The bullet train to Kyoto takes about two hours and ten minutes. Drop your bags, then walk the wooden streets of Gion at dusk. Ask before you take a photo of anyone.",
         stay: "Small inn near Gion",
         stops: [
@@ -121,7 +121,7 @@ export const writtenTrips: WrittenTrip[] = [
       {
         place: "Kyoto",
         title: "Red gates and old lanes",
-        summary: "Fushimi Inari, then Kiyomizu",
+        summary: "Red gates early, a hillside temple later",
         text: "Get to Fushimi Inari early and keep climbing: the crowds thin out as the red gates go up the hill. In the afternoon, visit Kiyomizu-dera and the old lanes below it.",
         stay: "Small inn near Gion",
         stops: [
@@ -149,7 +149,7 @@ export const writtenTrips: WrittenTrip[] = [
       {
         place: "Kyoto",
         title: "Bamboo and gold",
-        summary: "Arashiyama, then Kinkaku-ji",
+        summary: "A bamboo path, then gold on a pond",
         text: "The bamboo path at Arashiyama is free, and calmest just after sunrise. Then cross town for Kinkaku-ji, the golden pavilion on its pond.",
         stay: "Small inn near Gion",
         stops: [
@@ -224,7 +224,7 @@ export const writtenTrips: WrittenTrip[] = [
       {
         place: "Ubud",
         title: "Land and head inland",
-        summary: "The palace and an early dinner",
+        summary: "Settle in, then an early dinner",
         text: "Ubud is about 35 km inland from the airport, and the last part is slow. Drop your bags, walk to the palace in the middle of town, and eat nearby.",
         stay: "Guesthouse in the rice fields",
         stops: [
@@ -387,7 +387,7 @@ export const writtenTrips: WrittenTrip[] = [
       {
         place: "Hanoi",
         title: "Land in Hanoi",
-        summary: "The Old Quarter and the lake",
+        summary: "Street food, then a walk by the water",
         text: "The Old Quarter is a maze of small streets, best on foot. Walk down to Hoan Kiem Lake, where the road closes to traffic at weekends, and eat wherever the stools are full.",
         stay: "Small hotel in the Old Quarter",
         stops: [
@@ -415,7 +415,7 @@ export const writtenTrips: WrittenTrip[] = [
       {
         place: "Hanoi",
         title: "A quiet morning in Hanoi",
-        summary: "The mausoleum and the scholars’ temple",
+        summary: "A solemn morning, then quiet courtyards",
         text: "Start early at the Ho Chi Minh Mausoleum, which opens in the morning only and closes for a couple of months around the end of the year. Then cool off in the courtyards of the Temple of Literature.",
         stay: "Small hotel in the Old Quarter",
         stops: [
@@ -653,7 +653,7 @@ export const writtenTrips: WrittenTrip[] = [
       {
         place: "Munnar",
         title: "Mountain goats and tea",
-        summary: "Eravikulam, then the museum",
+        summary: "Mountain goats, then tea",
         text: "Reach the ticket counter at Eravikulam before 8:30 am, or the queue can take hours. It is home to a rare mountain goat, the Nilgiri tahr. Keep the afternoon for the tea museum and a slow cup.",
         stay: "Cottage above the tea gardens",
         stops: [
@@ -862,7 +862,7 @@ export const writtenTrips: WrittenTrip[] = [
       {
         place: "Koh Lanta",
         title: "Lanta old town",
-        summary: "Stilt houses and the national park",
+        summary: "Stilt houses, a lighthouse, seafood",
         text: "Lanta Old Town was a harbour for Chinese and Arab traders, and still mixes Thai, Chinese and sea-gypsy families. Go on to the lighthouse at the southern tip, then end in Saladan for dinner.",
         stay: "Long Beach bungalow",
         stops: [
@@ -1191,7 +1191,7 @@ export const writtenTrips: WrittenTrip[] = [
       {
         place: "Chiang Mai",
         title: "Land in Chiang Mai",
-        summary: "Old city walk and khao soi",
+        summary: "An old city walk and a noodle dinner",
         text: "Chiang Mai’s old city is a square inside a moat, easy to walk. Start at Wat Chedi Luang, then find khao soi, the northern curry noodle soup, for dinner.",
         stay: "Old city guesthouse",
         stops: [
@@ -1277,7 +1277,7 @@ export const writtenTrips: WrittenTrip[] = [
       {
         place: "Chiang Mai",
         title: "Temples and the night market",
-        summary: "Wat Phra Singh, then the walking street",
+        summary: "A Lanna temple, then a street market",
         text: "A slow day in the old city. On Sunday the Walking Street fills Ratchadamnoen Road from about 5 pm to 11 pm, so start this trip on a Thursday if you can.",
         stay: "Old city guesthouse",
         stops: [
@@ -1328,7 +1328,7 @@ export const writtenTrips: WrittenTrip[] = [
       {
         place: "Pai",
         title: "Pai canyon and the falls",
-        summary: "Waterfall swim, canyon at sunset",
+        summary: "A waterfall swim, then a sunset",
         text: "Slide down the rocks at Mo Paeng, rest through the heat, then watch the sun go down from Pai Canyon. The paths there are narrow, so wear shoes with grip.",
         stay: "Riverside bungalow",
         stops: [
@@ -1462,7 +1462,7 @@ export const writtenTrips: WrittenTrip[] = [
       {
         place: "Bangkok",
         title: "Markets and malls",
-        summary: "Or Tor Kor, then Chatuchak on weekends",
+        summary: "Two markets, side by side",
         text: "Two markets that sit side by side: Or Tor Kor for perfect fruit and curries, then Chatuchak for everything else. Come on a Saturday or Sunday, and start before the heat.",
         stay: "Riverside hotel",
         stops: [
@@ -1540,7 +1540,7 @@ export const writtenTrips: WrittenTrip[] = [
       {
         place: "Bangkok",
         title: "Land in Bangkok",
-        summary: "Khao San or Chinatown for dinner",
+        summary: "Into the city, then street food",
         text: "From Suvarnabhumi, the Airport Rail Link runs from about 6 am to midnight and reaches Phaya Thai in about 26 minutes for 45 baht. Drop your bags, then go straight to Chinatown for dinner.",
         stay: "Budget hotel near Hua Lamphong",
         stops: [
@@ -1601,7 +1601,7 @@ export const writtenTrips: WrittenTrip[] = [
       {
         place: "Bangkok",
         title: "Temples and the river",
-        summary: "Wat Pho, Wat Arun, rooftop at night",
+        summary: "Two temples, a ferry, a rooftop",
         text: "Start at Wat Pho when it opens, then take the small ferry from Tha Tien to Wat Arun, the Temple of Dawn. Rest through the afternoon heat and save a rooftop for the evening.",
         stay: "Budget hotel near Hua Lamphong",
         stops: [

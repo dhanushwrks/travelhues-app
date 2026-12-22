@@ -17,6 +17,9 @@ The public side of the web app. A visitor can search a destination, read a trip 
 - Drawings are made by `scripts/explore-art.mjs`. Edit the script and run it again; do not edit the SVG files.
 - `scripts/upload-trip-art.mjs` copies the place drawings to the public `trip-art` bucket as WebP, for the app. The web pages keep their own SVG files.
 - Road paths for written trips are stored in `roads.json` (OpenStreetMap). API trips ask Google once a day per browser.
+- `lockDay` (`src/lib/explore/lock.ts`) runs on the server for every trip: the first stop that is not a tip stays open, the others keep only kind, time and pin. A day's `summary` stays public, so do not name locked stops in it.
+- Text for the open stops of our own trips is in `stop-notes.ts`, by "slug/day"; creators' stops use their own words and photo.
+- Map colours live in `quietMapStyle` (`src/components/maps.tsx`) and apply to every flat map. "See it in 3D" opens Google's 3D map (`trip-map-3d.tsx`); it loads on tap because each opening is billed. Its imagery cannot be recoloured, and buildings exist only in some countries (Japan yes, Thailand hills only).
 
 ## Rules
 

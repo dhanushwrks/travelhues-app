@@ -5,6 +5,7 @@ import { commuteModeLabel, formatCommuteDistance, formatCommuteMinutes } from "@
 import { countryLabel } from "@/lib/countries";
 import { writtenCreators } from "@/lib/explore/creators";
 import { writtenEntry } from "@/lib/explore/entry";
+import { lockDay } from "@/lib/explore/lock";
 import { drawingOf, placeSlug, writtenPlaces } from "@/lib/explore/places";
 import roads from "@/lib/explore/roads.json";
 import { writtenTrips } from "@/lib/explore/trips";
@@ -45,6 +46,13 @@ function monthsText(months: number[]) {
 /** The first paragraph: creators put links and tips in the ones after it. */
 const firstWords = (text: string) => text.split(/\n\s*\n/)[0].replace(/\s+/g, " ").trim();
 
+/** The paragraphs a creator wrote, without the ones that only hold a link. */
+const ownWords = (text: string) =>
+  text
+    .split(/\n\s*\n|\n/)
+    .map((part) => part.trim())
+    .filter((part) => part && !/https?:\/\//.test(part));
+
 function hopText(leg: CommuteLeg) {
   const minutes = formatCommuteMinutes(leg.minutes);
   return [commuteModeLabel[leg.mode], formatCommuteDistance(leg.mapsDistanceM), minutes && `about ${minutes}`].filter(Boolean).join(", ");
@@ -62,6 +70,8 @@ function dayFromStory(story: Story, itinerary: Itinerary, index: number): Explor
       kind: kinds[spot.type],
       name: spot.title,
       note: firstWords(spot.description || block.body),
+      details: ownWords(spot.description || block.body),
+      ...(spot.images[0] ? { photo: smaller(mediaUrl(spot.images[0])) } : {}),
       lat: spot.lat,
       lng: spot.lng,
       ...(block.commute && stops.length > 0 ? { hop: hopText(block.commute) } : {}),
@@ -144,7 +154,8 @@ export const loadTrips = cache(async (): Promise<Trip[]> => {
     unlisted: false,
   }));
   const stories = await read<Story[]>("/stories");
-  return [...written, ...(stories ?? []).flatMap(tripsFromStory)];
+  // Only what may be public leaves this file.
+  return [...written, ...(stories ?? []).flatMap(tripsFromStory)].map((trip) => ({ ...trip, days: trip.days.map(lockDay) }));
 });
 
 export async function loadTrip(slug: string) {

@@ -49,6 +49,13 @@ export const takePitch = (trip: Trip): Pitch => ({
   ...tripPhone(trip),
 });
 
+/** For the stops of a day that only the app shows. */
+export const unlockPitch = (trip: Trip, day: number): Pitch => ({
+  title: `See the rest of day ${day} in the app`,
+  points: ["Every stop, with its time and how to get there", "Photos, tips and booking for each one", "Change the day to suit you"],
+  ...tripPhone(trip),
+});
+
 export const savePitch = (trip: Trip): Pitch => ({
   title: "Save this trip in the app",
   points: ["Keep it with your other trips", "Open it on your phone while you travel", "Change any day to suit you"],

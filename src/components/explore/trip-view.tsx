@@ -1,23 +1,33 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import { activityOffer, AppButton, stayOffer, useActions, type Pitch } from "@/components/explore/actions";
 import { Face } from "@/components/explore/picture";
 import { TripMap } from "@/components/explore/trip-map";
-import { mapOf } from "@/lib/explore/pins";
+import { lockedCount, mapOf } from "@/lib/explore/pins";
+import { unlockPitch } from "@/lib/explore/pitches";
 import type { ExploreStop, Roads, Trip } from "@/lib/explore/types";
 import { disclosure } from "@/lib/site";
 
 /** The map with the days next to it. Every day is in the page, so search engines read all of them. */
 export function TripView({ trip, roads, centres, take }: { trip: Trip; roads?: Roads; centres: Record<string, [number, number]>; take: Pitch }) {
+  const { ask } = useActions();
   const [day, setDay] = useState(0);
   const [active, setActive] = useState("");
   const top = useRef<HTMLDivElement>(null);
   const strip = useRef<HTMLDivElement>(null);
   const days = useRef<HTMLDivElement>(null);
   const view = useMemo(() => mapOf(trip, centres, roads, day), [trip, centres, roads, day]);
+
+  // The details page of a stop links back to its day.
+  useEffect(() => {
+    const wanted = Number(/^#day-(\d+)$/.exec(location.hash)?.[1]);
+    if (!wanted || wanted > trip.days.length) return;
+    const frame = requestAnimationFrame(() => setDay(wanted));
+    return () => cancelAnimationFrame(frame);
+  }, [trip]);
 
   function go(next: number) {
     setDay(next);
@@ -30,6 +40,7 @@ export function TripView({ trip, roads, centres, take }: { trip: Trip; roads?: R
 
   function pick(id: string) {
     if (id.startsWith("day-")) return go(Number(id.slice(4)));
+    if (view.pins.find((pin) => pin.id === id)?.locked) return ask(unlockPitch(trip, day));
     setActive(id);
     days.current?.querySelector(`[data-day="${day}"] [data-stop="${id}"]`)?.scrollIntoView({
       block: "nearest",
@@ -92,8 +103,13 @@ export function TripView({ trip, roads, centres, take }: { trip: Trip; roads?: R
                 Day {index + 1} of {trip.days.length}, {item.place}
               </p>
               <h2>{item.title}</h2>
-              <p>{item.text}</p>
-              <Stops stops={item.stops} place={item.place} destination={trip.destination} active={active} onPick={setActive} />
+              <p>{item.text || `${item.summary}.`}</p>
+              <Stops stops={item.stops} place={item.place} trip={trip} unlock={unlockPitch(trip, index + 1)} active={active} onPick={setActive} />
+              {lockedCount(item) > 0 ? (
+                <AppButton pitch={unlockPitch(trip, index + 1)} className="b more">
+                  {`Unlock ${lockedCount(item)} more ${lockedCount(item) === 1 ? "stop" : "stops"} in the app`}
+                </AppButton>
+              ) : null}
               {item.stay ? <Tonight stay={item.stay} place={item.place} destination={trip.destination} /> : null}
               {item.stay || item.stops.some((stop) => stop.book) ? <p className="note small">Times are suggestions. {disclosure}</p> : null}
               <div className="step">
@@ -116,6 +132,13 @@ export function TripView({ trip, roads, centres, take }: { trip: Trip; roads?: R
   );
 }
 
+export const Lock = () => (
+  <svg className="lock" viewBox="0 0 20 22" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+    <rect x="2" y="9" width="16" height="11" rx="3" fill="currentColor" stroke="none" />
+    <path d="M6 9V6a4 4 0 0 1 8 0v3" />
+  </svg>
+);
+
 function Tonight({ stay, place, destination }: { stay: string; place: string; destination: string }) {
   const { book } = useActions();
   return (
@@ -129,18 +152,44 @@ function Tonight({ stay, place, destination }: { stay: string; place: string; de
   );
 }
 
-function Stops({ stops, place, destination, active, onPick }: { stops: ExploreStop[]; place: string; destination: string; active: string; onPick: (id: string) => void }) {
-  const { book } = useActions();
+function Stops({ stops, place, trip, unlock, active, onPick }: { stops: ExploreStop[]; place: string; trip: Trip; unlock: Pitch; active: string; onPick: (id: string) => void }) {
+  const { ask, book } = useActions();
   const fixed = stops.filter((stop) => stop.lat !== undefined);
   return (
     <ol className="stops">
       {stops.flatMap((stop, index) => {
+        if (stop.locked) {
+          const number = fixed.indexOf(stop);
+          return [
+            <li key={index} className="shut">
+              <button type="button" onClick={() => ask(unlock)} aria-label={`Locked stop${stop.time ? `, ${stop.time}` : ""}. Open it in the app`}>
+                <span className="num">{number < 0 ? "" : number + 1}</span>
+                <span>
+                  <em>
+                    {stop.kind}
+                    {stop.time ? <time>{stop.time}</time> : null}
+                  </em>
+                  <i style={{ width: `${46 + ((index * 17) % 34)}%` }} />
+                </span>
+                <Lock />
+              </button>
+            </li>,
+          ];
+        }
         const words = stop.book;
         const button = words ? (
-          <button type="button" className="b w s book" onClick={() => book(activityOffer({ words, place, destination }))}>
+          <button type="button" className="b w s book" onClick={() => book(activityOffer({ words, place, destination: trip.destination }))}>
             Book now
           </button>
         ) : null;
+        const more = (
+          <div className="do">
+            <Link className="b w s" href={`/itineraries/${trip.slug}/${stop.slug}`}>
+              See details
+            </Link>
+            {button}
+          </div>
+        );
         const body = (
           <span>
             <em>
@@ -156,7 +205,7 @@ function Stops({ stops, place, destination, active, onPick }: { stops: ExploreSt
             <li key={index} className="tip">
               <span className="num none0" />
               {body}
-              {button}
+              {more}
             </li>,
           ];
         }
@@ -175,7 +224,7 @@ function Stops({ stops, place, destination, active, onPick }: { stops: ExploreSt
               <span className="num">{number + 1}</span>
               {body}
             </button>
-            {button}
+            {more}
           </li>,
         ];
       })}

@@ -29,7 +29,7 @@ const openExact = new Set([
 function isPublicPath(pathname: string) {
   if (openExact.has(pathname) || isExplorePath(pathname, false)) return true;
   // The picture chat apps show for a shared page.
-  if (/^(\/(itineraries|places)\/[^/]+)?\/opengraph-image/.test(pathname)) return true;
+  if (/^(\/(itineraries|places)(\/[^/]+){1,2})?\/opengraph-image/.test(pathname)) return true;
   if (pathname.startsWith("/join/")) return true;
   if (pathname.startsWith("/guides/")) return true;
   if (pathname.startsWith("/auth/")) return true;

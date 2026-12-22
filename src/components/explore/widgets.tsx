@@ -73,13 +73,13 @@ export function Tour({ trips }: { trips: TourTrip[] }) {
                 Day {day} of {last}, {today.place}
               </p>
               <h3>{today.title}</h3>
-              <p>{today.text}</p>
+              <p>{today.text || `${today.summary}.`}</p>
               <ol>
                 {fixedStops(today).map((stop, index) => (
-                  <li key={index}>
+                  <li key={index} className={stop.locked ? "later" : undefined}>
                     <span className="num">{index + 1}</span>
                     <span>
-                      <b>{stop.name}</b>
+                      <b>{stop.locked ? "In the app" : stop.name}</b>
                       {stop.time ? <time>{stop.time}</time> : null}
                     </span>
                   </li>

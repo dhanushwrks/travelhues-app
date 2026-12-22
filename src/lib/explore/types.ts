@@ -12,6 +12,13 @@ export type ExploreStop = {
   hop?: string;
   /** What to search for on a partner's site. Only stops you can book have it. */
   book?: string;
+  /** Its details page, under the trip. Only the open stop of a day has one. */
+  slug?: string;
+  /** More to read and a photo, from the creator. */
+  details?: string[];
+  photo?: string;
+  /** Read in the app only: no name or note here. */
+  locked?: true;
 };
 
 export type ExploreDay = {
