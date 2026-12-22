@@ -59,7 +59,7 @@ function ensureLoader() {
   maps.importLibrary = bootstrap;
 }
 
-function loadGoogleMaps() {
+export function loadGoogleMaps() {
   if (typeof window === "undefined") return Promise.resolve();
   if (window.google?.maps?.Map) return Promise.resolve();
   if (!apiKey) return Promise.reject(new Error("Missing Google Maps API key"));
@@ -264,29 +264,35 @@ export async function estimateCommuteLeg(
   }
 }
 
+/** The website's colours: its ground, sand and lines for land, and the sea, hills and sky of its drawings, so the red route and black pins stand out. */
 const quietMapStyle: google.maps.MapTypeStyle[] = [
-  { elementType: "geometry", stylers: [{ color: "#efece6" }] },
+  { elementType: "geometry", stylers: [{ color: "#f0eeea" }] },
   { elementType: "labels.icon", stylers: [{ visibility: "off" }] },
-  { elementType: "labels.text.fill", stylers: [{ color: "#5c6570" }] },
-  { elementType: "labels.text.stroke", stylers: [{ color: "#efece6" }] },
+  { elementType: "labels.text.fill", stylers: [{ color: "#4d4c47" }] },
+  { elementType: "labels.text.stroke", stylers: [{ color: "#f7f5f1" }] },
   { featureType: "administrative", elementType: "geometry", stylers: [{ visibility: "off" }] },
+  { featureType: "administrative.country", elementType: "geometry.stroke", stylers: [{ visibility: "on" }, { color: "#d3cec3" }] },
+  { featureType: "administrative.locality", elementType: "labels.text.fill", stylers: [{ color: "#191b18" }] },
+  { featureType: "landscape.natural.terrain", elementType: "geometry", stylers: [{ color: "#e2e4d8" }] },
   { featureType: "poi", elementType: "labels", stylers: [{ visibility: "off" }] },
-  { featureType: "poi", elementType: "geometry", stylers: [{ color: "#e6e2da" }] },
-  { featureType: "poi.park", elementType: "geometry", stylers: [{ color: "#d7e4d4" }] },
+  { featureType: "poi", elementType: "geometry", stylers: [{ color: "#e4dfd6" }] },
+  { featureType: "poi.park", elementType: "geometry", stylers: [{ color: "#cad6c0" }] },
   { featureType: "road", elementType: "geometry", stylers: [{ color: "#ffffff" }] },
-  { featureType: "road", elementType: "geometry.stroke", stylers: [{ color: "#e3dfd6" }] },
-  { featureType: "road", elementType: "labels.text.fill", stylers: [{ color: "#8b9198" }] },
-  { featureType: "road.highway", elementType: "geometry", stylers: [{ color: "#f7f4ef" }] },
+  { featureType: "road", elementType: "geometry.stroke", stylers: [{ color: "#ddd8cd" }] },
+  { featureType: "road", elementType: "labels.text.fill", stylers: [{ color: "#7d776a" }] },
+  { featureType: "road.highway", elementType: "geometry", stylers: [{ color: "#f7dcc8" }] },
+  { featureType: "road.highway", elementType: "geometry.stroke", stylers: [{ color: "#e8c4ab" }] },
   { featureType: "transit", stylers: [{ visibility: "off" }] },
-  { featureType: "water", elementType: "geometry", stylers: [{ color: "#c5d5e4" }] },
-  { featureType: "water", elementType: "labels.text.fill", stylers: [{ color: "#6a7f90" }] },
+  { featureType: "water", elementType: "geometry", stylers: [{ color: "#a9cdc9" }] },
+  { featureType: "water", elementType: "labels.text.fill", stylers: [{ color: "#3b6764" }] },
+  { featureType: "water", elementType: "labels.text.stroke", stylers: [{ color: "#c2dcd9" }] },
 ];
 
-function quietMapOptions(options: google.maps.MapOptions): google.maps.MapOptions {
+export function quietMapOptions(options: google.maps.MapOptions): google.maps.MapOptions {
   return {
     styles: quietMapStyle,
     renderingType: google.maps.RenderingType.RASTER,
-    backgroundColor: "#efece6",
+    backgroundColor: "#f0eeea",
     clickableIcons: false,
     keyboardShortcuts: false,
     cameraControl: false,

@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
+import { isExplorePath } from "@/lib/explore/paths";
 import { GUEST_SHORTS_COOKIE } from "@/lib/guest";
 
 const openExact = new Set([
@@ -26,7 +27,9 @@ const openExact = new Set([
 ]);
 
 function isPublicPath(pathname: string) {
-  if (openExact.has(pathname)) return true;
+  if (openExact.has(pathname) || isExplorePath(pathname, false)) return true;
+  // The picture chat apps show for a shared page.
+  if (/^(\/(itineraries|places)(\/[^/]+){1,2})?\/opengraph-image/.test(pathname)) return true;
   if (pathname.startsWith("/join/")) return true;
   if (pathname.startsWith("/guides/")) return true;
   if (pathname.startsWith("/auth/")) return true;

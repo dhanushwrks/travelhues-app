@@ -61,7 +61,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         {role === "admin" ? (
           children
         ) : (
-          <AppShell role={role} username={username}>
+          <AppShell role={role} signedIn={jar.has("th_access")} username={username}>
             {children}
           </AppShell>
         )}
