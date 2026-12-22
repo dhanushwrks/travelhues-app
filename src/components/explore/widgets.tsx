@@ -237,7 +237,7 @@ export function Draft({ trips }: { trips: DraftTrip[] }) {
   const days = Math.min(wanted, most);
   const titles = days < most ? [...trip.titles.slice(0, days - 1), trip.titles[most - 1]] : trip.titles;
   return (
-    <div className="plan">
+    <div className="plan draft">
       <div className="in">
         <div>
           <h2>Have your own idea? Plan it from scratch.</h2>
@@ -261,12 +261,13 @@ export function Draft({ trips }: { trips: DraftTrip[] }) {
               <span>
                 How long: <output>{days} days</output>
               </span>
-              <input type="range" min={3} max={most} value={days} disabled={most <= 3} onChange={(event) => setWanted(Number(event.target.value))} />
+              <input type="range" min={3} max={most} value={days} disabled={most <= 3} style={{ "--at": `${most > 3 ? ((days - 3) / (most - 3)) * 100 : 100}%` } as React.CSSProperties} onChange={(event) => setWanted(Number(event.target.value))} />
             </label>
           </div>
           <AppButton pitch={planPitch}>Plan a trip</AppButton>
         </div>
         <div>
+          <p className="note">An example based on {trip.first}’s trip. The app writes one for you.</p>
           <ol className="week">
             {titles.map((title, index) => (
               <li key={`${name}-${title}`} style={{ animationDelay: `${index * 50}ms` }}>
@@ -275,7 +276,6 @@ export function Draft({ trips }: { trips: DraftTrip[] }) {
               </li>
             ))}
           </ol>
-          <p className="note">An example based on {trip.first}’s trip. The app writes one for you.</p>
         </div>
       </div>
     </div>
