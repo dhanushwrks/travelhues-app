@@ -3,6 +3,7 @@
 import Link from "next/link";
 
 import { LoginGateButton } from "@/components/login-prompt";
+import { creatorLabel } from "@/lib/sample-creators";
 import type { Glimpse } from "@/lib/glimpse";
 
 export function GlimpseRow({
@@ -36,7 +37,7 @@ export function GlimpseRow({
                 <span className="absolute inset-x-0 bottom-0 p-2 text-xs text-background">{glimpse.caption}</span>
               )}
             </span>
-            <span className="mt-1 block truncate text-xs">{glimpse.displayName}</span>
+            <span className="mt-1 block truncate text-xs">{creatorLabel(glimpse)}</span>
           </>
         );
         return (

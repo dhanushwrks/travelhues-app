@@ -9,6 +9,7 @@ import { DestinationCard } from "@/components/destination-card";
 import { FlightDealCard } from "@/components/flight-deal-card";
 import { GlimpseRow } from "@/components/glimpse-row";
 import { LoginGateButton } from "@/components/login-prompt";
+import { SiteFooter } from "@/components/site-footer";
 import { countryName } from "@/lib/countries";
 import { emptyLibrary, storyLikeTotals } from "@/lib/marks";
 import {
@@ -259,6 +260,7 @@ export default async function ExplorePage({
           </CardRow>
         )}
       </section>
+      <SiteFooter />
     </div>
   );
 }

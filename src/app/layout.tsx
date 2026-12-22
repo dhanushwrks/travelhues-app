@@ -5,6 +5,7 @@ import { cookies } from "next/headers";
 import { AppAuthHandoff } from "@/components/app-auth-handoff";
 import { AppShell } from "@/components/app-shell";
 import { PwaRegister } from "@/components/pwa-register";
+import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
 const sora = Sora({
@@ -13,11 +14,12 @@ const sora = Sora({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
     default: "Travelhues",
     template: "%s · Travelhues",
   },
-  description: "Stories, finds, and day-by-day itineraries.",
+  description: "Plan your trip day by day and keep every booking in one place.",
   applicationName: "Travelhues",
   appleWebApp: {
     capable: true,

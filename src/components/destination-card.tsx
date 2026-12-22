@@ -5,6 +5,7 @@ import Link from "next/link";
 import { BookOpen, Heart, MapPin, Route, Share2, type LucideIcon } from "lucide-react";
 
 import { LoginGateCard } from "@/components/login-prompt";
+import { creatorLabel } from "@/lib/sample-creators";
 import { countryLabel } from "@/lib/countries";
 import { storyLikeCount, type Library } from "@/lib/marks";
 import { storyHref, type Story } from "@/lib/types";
@@ -34,7 +35,7 @@ export function DestinationCard({
       <span className="block px-4 pt-3 text-left">
         <span className="block font-display text-2xl">{story.title}</span>
         <span className="mt-1 block text-sm text-muted-foreground">
-          {countryLabel(story.destination.country)} · {story.creator.displayName}
+          {countryLabel(story.destination.country)} · {creatorLabel(story.creator)}
         </span>
       </span>
       <p className="mt-3 flex items-center gap-3 px-4 text-sm text-muted-foreground">

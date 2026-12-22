@@ -9,6 +9,7 @@ import { BackLink } from "@/components/back-link";
 import { LoginGateCard } from "@/components/login-prompt";
 import { PostMediaPreview } from "@/components/post-media-preview";
 import { ProfileMast } from "@/components/profile-mast";
+import { SampleBadge } from "@/components/sample-badge";
 import { SocialLinks } from "@/components/social-links";
 import { mediaUrl } from "@/lib/api";
 import { countryFlag, countryName } from "@/lib/countries";
@@ -66,6 +67,7 @@ export function Storefront({
       />
       <div className="px-5 pt-2">
         <h2 className="font-display text-3xl">{person.displayName}</h2>
+        <SampleBadge username={person.username} />
         <p className="text-sm text-muted-foreground">@{person.username}</p>
         {person.headline ? <p className="mt-3 text-sm font-medium">{person.headline}</p> : null}
         {person.bio ? <p className="mt-2 text-[15px] leading-6">{person.bio}</p> : null}

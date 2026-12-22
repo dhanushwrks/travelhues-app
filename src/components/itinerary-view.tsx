@@ -27,6 +27,7 @@ import { ReportControl } from "@/components/report-control";
 import { SpotSheet } from "@/components/spot-sheet";
 import { spotTypeMeta } from "@/components/spot-type";
 import { MarkControls } from "@/components/mark-controls";
+import { creatorLabel } from "@/lib/sample-creators";
 import { formatCommuteDistance, formatCommuteMinutes, commuteModeLabel } from "@/lib/commute";
 import { formatCost, formatDuration, formatInr } from "@/lib/format";
 import { itineraryBudget, spotById } from "@/lib/itinerary";
@@ -190,7 +191,7 @@ export function ItineraryView({
             <p className="mt-1 text-sm text-muted-foreground">
               Itinerary by{" "}
               <Link href={`/u/${story.creator.username}`} className="text-foreground">
-                {story.creator.displayName}
+                {creatorLabel(story.creator)}
               </Link>
             </p>
           </div>

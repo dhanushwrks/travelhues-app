@@ -8,6 +8,7 @@ import { useState } from "react";
 
 import { PurchaseSheet } from "@/components/purchase-sheet";
 import { ReportControl } from "@/components/report-control";
+import { creatorLabel } from "@/lib/sample-creators";
 import { formatInr } from "@/lib/format";
 import { blogMarkup } from "@/lib/mock/studio";
 import { storyHref, type Story, type StoryBlog } from "@/lib/types";
@@ -62,7 +63,7 @@ export function BlogView({
         <p className="mt-2 text-sm text-muted-foreground">
           By{" "}
           <Link href={`/u/${story.creator.username}`} className="text-foreground">
-            {story.creator.displayName}
+            {creatorLabel(story.creator)}
           </Link>
         </p>
       </div>

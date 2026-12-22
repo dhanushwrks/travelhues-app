@@ -19,11 +19,16 @@ const openExact = new Set([
   "/join",
   "/privacy",
   "/terms",
+  "/about",
+  "/contact",
+  "/affiliate-disclosure",
+  "/guides",
 ]);
 
 function isPublicPath(pathname: string) {
   if (openExact.has(pathname)) return true;
   if (pathname.startsWith("/join/")) return true;
+  if (pathname.startsWith("/guides/")) return true;
   if (pathname.startsWith("/auth/")) return true;
   if (pathname.startsWith("/search/")) return true;
   if (/^\/stories\/[^/]+\/[^/]+$/.test(pathname)) return true;
