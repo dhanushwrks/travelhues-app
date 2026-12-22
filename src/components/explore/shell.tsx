@@ -26,7 +26,7 @@ export async function ExploreShell({ children }: { children: React.ReactNode }) 
             <nav className="site-nav" aria-label="Main">
               <Link href="/itineraries">Trips</Link>
               <Link href="/places">Places</Link>
-              {session ? <Link href={homeForRole(session.role)}>My Travelhues</Link> : <Link href="/login">Sign in</Link>}
+              {session ? <Link href={homeForRole(session.role)}>My Travelhues</Link> : null}
             </nav>
             <AppButton pitch={planPitch} className="b s">
               Plan a trip
