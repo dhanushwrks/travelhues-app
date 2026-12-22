@@ -1,5 +1,5 @@
 /** Facts about us that several pages repeat. Set these before applying to a partner. */
-export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://travelhues-app.vercel.app").replace(/\/$/, "");
+export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://travelhues.vercel.app").replace(/\/$/, "");
 
 /** The address on the contact page. Empty until there is a real inbox behind it. */
 export const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "";
