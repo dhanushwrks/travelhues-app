@@ -28,6 +28,7 @@ export type SearchPlace = PlaceCard & { creators: string };
 export function Hero({ places }: { places: SearchPlace[] }) {
   const [there, setThere] = useState("");
   const [scenes, setScenes] = useState<Scene[]>([{ src: "/explore/hero.svg", key: 0 }]);
+  const [still, setStill] = useState(false);
   const stops = places.filter((place) => skies[place.name]);
   const place = stops.find((item) => item.name === there);
   const sky = skies[there];
@@ -47,7 +48,7 @@ export function Hero({ places }: { places: SearchPlace[] }) {
   return (
     <div className={there ? "hero set" : "hero"} style={sky ? ({ background: `linear-gradient(${sky[0]}, ${sky[1]} 78%)`, "--haze": sky[1] } as React.CSSProperties) : undefined}>
       {[...scenes].reverse().map((scene, index) => (
-        <Picture key={scene.key} src={scene.src} eager className={index > 0 ? "scene old" : "scene"} />
+        <Picture key={scene.key} src={still ? `${scene.src}#still` : scene.src} eager className={index > 0 ? "scene old" : "scene"} />
       ))}
       <div className="haze" />
       <div className="in">
@@ -79,6 +80,11 @@ export function Hero({ places }: { places: SearchPlace[] }) {
           </AppButton>
         </div>
       </div>
+      <button type="button" className="still" aria-pressed={still} aria-label="Pause the moving picture" onClick={() => setStill(!still)}>
+        <svg viewBox="0 0 20 20" aria-hidden="true">
+          <path d={still ? "M6 3.5v13L16.5 10Z" : "M7 4v12M13 4v12"} fill={still ? "currentColor" : "none"} />
+        </svg>
+      </button>
     </div>
   );
 }

@@ -33,3 +33,7 @@ Flat maps use Travelhues colours, and trip maps can open in 3D. Details: [concep
 ## [2026-12-22] feature | Locked stops and details pages
 
 Each day shows its first stop; the rest open the app pop-up and never reach the browser by name. Open stops have a page at `/itineraries/[slug]/[stop]`. Details: [concepts/explore-pages.md](concepts/explore-pages.md).
+
+## [2026-12-23] feature | The home picture moves
+
+`scripts/explore-art.mjs` now puts the motion inside the `hero*.svg` files, like the scene on travelhues.in: the plane, sun, hills, clouds, waves and palms. Adding `#still` to the address stops it, which the pause button uses. Reduced motion shows the resting picture. Trip pictures are unchanged. The plane's path (`way`) starts right of the heading and stays below the buttons on phones.
