@@ -60,7 +60,8 @@ export default function PrivacyPage() {
         <Bullets
           items={[
             "Change your profile and trips at any time. Take a person off a trip, and they no longer see it.",
-            "Ask us for a copy of your data, or to correct or delete it.",
+            "Delete your account in the app or on this website: open your profile or account settings and choose Delete account. Your profile, trips, bookings, files and posts are removed. Records of finished orders stay, without your name.",
+            "Ask us for a copy of your data, or to correct it. If you cannot sign in, ask us to delete it.",
           ]}
         />
         <p>

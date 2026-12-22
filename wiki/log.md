@@ -21,3 +21,7 @@ Explore Hues row uses country filter again; flight deals contract notes API auto
 ## [2026-12-22] feature | Public pages for partners
 
 Added about, contact, affiliate disclosure and thirteen draft guides; rewrote privacy and terms; site footer, sitemap and robots; "Sample profile" labels on seeded creators. The login footer now links to our own terms and privacy pages, not the addresses in settings. Details: [concepts/public-pages.md](concepts/public-pages.md).
+
+## [2026-12-22] update | Delete account
+
+The delete dialog says what goes and asks the person to type DELETE. Privacy and terms explain deletion in account settings. Publish together with the API change (travelhues-api `wiki/concepts/account-deletion.md`).
