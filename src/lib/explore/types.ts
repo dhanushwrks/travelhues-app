@@ -53,6 +53,8 @@ export type Trip = Omit<WrittenTrip, "creator"> & {
   /** The country or region people search for: Thailand, Bali, Kerala. */
   destination: string;
   photo?: string;
+  /** Where its places are, for a trip whose stops have no position. */
+  centres?: Record<string, [number, number]>;
   /** Kept out of search engines: seeded trips that nobody has checked. */
   unlisted: boolean;
 };

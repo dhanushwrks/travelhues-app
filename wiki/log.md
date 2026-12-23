@@ -50,3 +50,7 @@ Each day shows its first stop; the rest open the app pop-up and never reach the 
 ## [2026-12-23] fix | Public pages load in their own colours
 
 `src/app/loading.tsx` showed the signed-in app's placeholder everywhere. Public pages now use `components/explore/skeleton.tsx`: same header, warm colours and card shapes. `PublicPage` in `app-shell.tsx` says which one to show.
+
+## [2026-12-23] change | Creators' trips show only when picked
+
+`loadTrips` reads `/website/trips` instead of `/stories`: our own trips, then the creators' trips an admin picked. Trips made in the app show too; their stops have no position, so the map shows their places (`Trip.centres`). Without an answer from the API only our own trips show. The app's own pages still read `/stories`.
