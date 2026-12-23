@@ -3,13 +3,14 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { AppButton } from "@/components/explore/actions";
-import { By, Card, count, Dock, Questions, StructuredData } from "@/components/explore/pieces";
+import { By, Card, count, Dock, Know, Questions, StructuredData } from "@/components/explore/pieces";
 import { ExploreShell } from "@/components/explore/shell";
 import { TripView } from "@/components/explore/trip-view";
 import { SampleBadge } from "@/components/sample-badge";
 import { centresOf, goesTo, loadEntry, loadTrip, loadTrips, roadsOf, tripCard } from "@/lib/explore/load";
 import { savePitch, takePitch } from "@/lib/explore/pitches";
 import { placeSlug } from "@/lib/explore/places";
+import { organization, share, tripTitle } from "@/lib/explore/seo";
 import type { Trip } from "@/lib/explore/types";
 import { isSampleCreator } from "@/lib/sample-creators";
 import { siteUrl } from "@/lib/site";
@@ -18,14 +19,14 @@ type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const trip = await loadTrip((await params).slug);
-  if (!trip) return {};
-  const title = `${trip.title}: ${trip.days.length}-day itinerary with map`;
+  if (!trip) notFound();
+  const title = tripTitle(trip);
   const description = shorten(trip.about.text.join(" "));
   return {
     title,
     description,
     alternates: { canonical: `/itineraries/${trip.slug}` },
-    openGraph: { title, description, type: "article", url: `/itineraries/${trip.slug}` },
+    openGraph: { ...share, title, description, type: "article", url: `/itineraries/${trip.slug}` },
     ...(trip.unlisted ? { robots: { index: false } } : {}),
   };
 }
@@ -94,34 +95,7 @@ export default async function ItineraryPage({ params }: Props) {
             ))}
         </dl>
       </section>
-      {entry.cards.length > 0 ? (
-        <section className="in p">
-          <div className="top">
-            <h2>Know before you go</h2>
-            <p className="note">{entry.checkedOn ? `For Indian passports. Checked ${longDate(entry.checkedOn)}.` : "Check the official site for your passport."}</p>
-          </div>
-          <div className="know">
-            {entry.cards.map((card, index) => (
-              <details key={card.title} open={index === 0}>
-                <summary>
-                  <b>{card.title}</b>
-                  <span>{card.sub}</span>
-                </summary>
-                <ul>
-                  {card.steps.map((step) => (
-                    <li key={step}>{step}</li>
-                  ))}
-                </ul>
-                {card.link ? (
-                  <a href={card.link.url} target="_blank" rel="noopener">
-                    {card.link.label}
-                  </a>
-                ) : null}
-              </details>
-            ))}
-          </div>
-        </section>
-      ) : null}
+      <Know entry={entry} />
       {trip.about.questions.length > 0 ? (
         <section className="in p">
           <div className="top">
@@ -180,8 +154,6 @@ export default async function ItineraryPage({ params }: Props) {
   );
 }
 
-const longDate = (date: string) => new Date(`${date}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
-
 const shorten = (text: string) => (text.length <= 155 ? text : `${text.slice(0, text.lastIndexOf(" ", 154))}…`);
 
 /** What search engines read: the trip, where the page sits, and the questions it answers. */
@@ -200,7 +172,7 @@ function graph(trip: Trip) {
       description: trip.about.text.join(" "),
       url,
       // A made-up profile is not an author.
-      provider: isSampleCreator(trip.creator.username) ? { "@type": "Organization", name: "Travelhues", url: siteUrl } : { "@type": "Person", name: trip.creator.name, url: `${siteUrl}/creators/${trip.creator.username}` },
+      provider: isSampleCreator(trip.creator.username) ? organization : { "@type": "Person", name: trip.creator.name, url: `${siteUrl}/creators/${trip.creator.username}` },
       itinerary: {
         "@type": "ItemList",
         itemListElement: trip.days

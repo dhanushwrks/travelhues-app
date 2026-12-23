@@ -1,6 +1,9 @@
 /** Facts about us that several pages repeat. Set these before applying to a partner. */
 export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://travelhues.vercel.app").replace(/\/$/, "");
 
+/** The web app's first address. Its public pages send visitors to `siteUrl`. */
+export const oldHost = "travelhues.vercel.app";
+
 /** The address on the contact page. Empty until there is a real inbox behind it. */
 export const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "";
 

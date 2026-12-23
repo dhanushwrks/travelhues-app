@@ -5,6 +5,7 @@ import { Bullets, InfoPage, Section, textLink } from "@/components/info-page";
 
 export const metadata: Metadata = {
   title: "Terms",
+  description: "The rules for using Travelhues, on the web and in the app.",
   alternates: { canonical: "/terms" },
 };
 

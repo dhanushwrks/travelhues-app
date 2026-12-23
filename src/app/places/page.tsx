@@ -7,14 +7,19 @@ import { Places } from "@/components/explore/pieces";
 import { ExploreShell } from "@/components/explore/shell";
 import { loadPlaces } from "@/lib/explore/load";
 import { notifyPitch } from "@/lib/explore/pitches";
+import { share } from "@/lib/explore/seo";
 
 type Props = { searchParams: Promise<{ q?: string | string[] }> };
 
+const title = "Where to go: places, best months and itineraries";
+const description = "Pick a country or a town and read the trips that go there, with a map, the best months and what to sort out before you fly.";
+
 export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
   return {
-    title: "Places to go, with day-by-day itineraries",
-    description: "Pick a country or a town and read the trips that go there, with a map, the best months and what to sort out before you fly.",
+    title,
+    description,
     alternates: { canonical: "/places" },
+    openGraph: { ...share, title, description, url: "/places", images: "/opengraph-image" },
     ...((await searchParams).q ? { robots: { index: false } } : {}),
   };
 }

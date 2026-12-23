@@ -1,8 +1,9 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
-import { isExplorePath } from "@/lib/explore/paths";
+import { isExplorePath, isSearchPath } from "@/lib/explore/paths";
 import { GUEST_SHORTS_COOKIE } from "@/lib/guest";
+import { oldHost, siteUrl } from "@/lib/site";
 
 const openExact = new Set([
   "/",
@@ -69,6 +70,11 @@ export function proxy(request: NextRequest) {
 
   if (token) return NextResponse.next();
 
+  // One address for each public page, so search engines do not see two copies.
+  if (request.headers.get("host") === oldHost && !siteUrl.endsWith(oldHost) && isExplorePath(pathname, false)) {
+    return NextResponse.redirect(new URL(`${pathname}${request.nextUrl.search}`, siteUrl), 308);
+  }
+
   if (!isPublicPath(pathname)) {
     const login = new URL("/login/user", request.url);
     login.searchParams.set("next", `${pathname}${request.nextUrl.search}`);
@@ -76,6 +82,7 @@ export function proxy(request: NextRequest) {
   }
 
   const response = NextResponse.next();
+  if (!isSearchPath(pathname)) response.headers.set("X-Robots-Tag", "noindex");
   if (pathname === "/hues") {
     response.cookies.set(GUEST_SHORTS_COOKIE, "1", {
       path: "/",

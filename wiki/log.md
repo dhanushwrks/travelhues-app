@@ -37,3 +37,16 @@ Each day shows its first stop; the rest open the app pop-up and never reach the 
 ## [2026-12-23] feature | The home picture moves
 
 `scripts/explore-art.mjs` now puts the motion inside the `hero*.svg` files, like the scene on travelhues.in: the plane, sun, hills, clouds, waves and palms. Adding `#still` to the address stops it, which the pause button uses. Reduced motion shows the resting picture. Trip pictures are unchanged. The plane's path (`way`) starts right of the heading and stays below the buttons on phones.
+
+## [2026-12-23] feature | Search engines can read the public pages
+
+- `htmlLimitedBots: /.*/` in `next.config.ts` keeps titles, canonical links and `noindex` in `<head>`. Next streamed them into the body before.
+- Titles say what people type (`src/lib/explore/seo.ts`). They do not say "by travel creators" while the profiles are samples.
+- Only sights have a stop page in search. Rides, airports and tips are `noindex`. A sight in two trips points to one page.
+- The app's own pages send `X-Robots-Tag: noindex` (`src/proxy.ts`, `isSearchPath`).
+- Public pages on travelhues.vercel.app go to app.travelhues.in for visitors who are not signed in.
+- Destination pages show the entry rules. The title mentions visas only where the API has checked rules.
+
+## [2026-12-23] fix | Public pages load in their own colours
+
+`src/app/loading.tsx` showed the signed-in app's placeholder everywhere. Public pages now use `components/explore/skeleton.tsx`: same header, warm colours and card shapes. `PublicPage` in `app-shell.tsx` says which one to show.

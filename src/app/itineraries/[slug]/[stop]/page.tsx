@@ -10,10 +10,11 @@ import { By, count, Dock, StructuredData } from "@/components/explore/pieces";
 import { ExploreShell } from "@/components/explore/shell";
 import { StopMap } from "@/components/explore/stop-map";
 import { SampleBadge } from "@/components/sample-badge";
-import { centresOf, loadTrip, tripPicture } from "@/lib/explore/load";
+import { centresOf, loadTrip, loadTrips, tripPicture } from "@/lib/explore/load";
 import { lockedCount, openStop } from "@/lib/explore/pins";
 import { unlockPitch } from "@/lib/explore/pitches";
 import { drawingOf } from "@/lib/explore/places";
+import { isSight, share, sights } from "@/lib/explore/seo";
 import { stopNotes } from "@/lib/explore/stop-notes";
 import { disclosure, siteUrl } from "@/lib/site";
 
@@ -32,13 +33,21 @@ const find = cache(async (slug: string, stopSlug: string) => {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug, stop: stopSlug } = await params;
   const found = await find(slug, stopSlug);
-  if (!found) return {};
+  if (!found) notFound();
   const { trip, day, stop, about } = found;
   const title = `${stop.name}, ${day.place}: what to know`;
   const text = about.join(" ");
   const description = text.length <= 155 ? text : `${text.slice(0, text.lastIndexOf(" ", 154))}…`;
   const url = `/itineraries/${trip.slug}/${stop.slug}`;
-  return { title, description, alternates: { canonical: url }, openGraph: { title, description, type: "article", url }, ...(trip.unlisted ? { robots: { index: false } } : {}) };
+  // Two trips can stop at the same sight. Search engines get the first page.
+  const canonical = trip.unlisted ? url : (sights(await loadTrips()).get(`${stop.name}, ${day.place}`)?.path ?? url);
+  return {
+    title,
+    description,
+    alternates: { canonical },
+    openGraph: { ...share, title, description, type: "article", url },
+    ...(trip.unlisted || !isSight(stop) ? { robots: { index: false, follow: true } } : {}),
+  };
 }
 
 export default async function StopPage({ params }: Props) {

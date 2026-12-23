@@ -12,6 +12,7 @@ import { FlightDealCard } from "@/components/flight-deal-card";
 import { GlimpseRow } from "@/components/glimpse-row";
 import { SiteFooter } from "@/components/site-footer";
 import { countryName } from "@/lib/countries";
+import { share } from "@/lib/explore/seo";
 import { emptyLibrary, storyLikeTotals } from "@/lib/marks";
 import {
   loadCreators,
@@ -28,14 +29,14 @@ import type { Story } from "@/lib/types";
 const CREATOR_PREVIEW_LIMIT = 4;
 const DESTINATION_PREVIEW_LIMIT = 4;
 
-const title = "Travelhues: travel itineraries by creators, day by day";
-const description = "Find day-by-day trips made by travel creators, with a map, times, how to get around and what to book. Pick one and make it yours.";
+const title = "Travelhues: day-by-day travel itineraries with maps";
+const description = "Read day-by-day itineraries for Thailand, Japan, Vietnam, Bali and Kerala, with a map, times, how to get around and what to book.";
 
 export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: "/" },
-  openGraph: { title, description, url: "/" },
+  openGraph: { ...share, title, description, url: "/" },
 };
 
 export default async function ExplorePage({
