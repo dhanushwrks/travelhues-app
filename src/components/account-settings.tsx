@@ -267,7 +267,7 @@ export function AccountSettings({
         Delete account
       </button>
       <p className="-mt-2 text-sm text-muted-foreground">
-        Marks your account and everything you published as deleted. You cannot sign in again.
+        Removes your account, trips, bookings and everything you published, for good.
       </p>
       {accountAction ? (
         <ConfirmDialog
@@ -276,6 +276,7 @@ export function AccountSettings({
           confirmLabel={accountDialog[accountAction].confirmLabel}
           pending={accountPending}
           pendingLabel={accountDialog[accountAction].pendingLabel}
+          typeToConfirm={accountAction === "delete" ? "DELETE" : ""}
           onCancel={() => {
             if (!accountPending) setAccountAction(null);
           }}
@@ -304,7 +305,7 @@ const accountDialog = {
   },
   delete: {
     title: "Delete account?",
-    body: "Your account and the content that belongs to it are marked deleted. Sign-in stops working for this account.",
+    body: "This cannot be undone. We delete your profile, trips, bookings, tickets, saves and everything you published. Trips you own also disappear for people you shared them with. Finished orders stay as payment records, without your name.",
     confirmLabel: "Delete account",
     pendingLabel: "Deleting",
   },
@@ -322,6 +323,7 @@ function ConfirmDialog({
   confirmLabel,
   pending,
   pendingLabel,
+  typeToConfirm = "",
   onCancel,
   onConfirm,
 }: {
@@ -330,9 +332,13 @@ function ConfirmDialog({
   confirmLabel: string;
   pending: boolean;
   pendingLabel: string;
+  typeToConfirm?: string;
   onCancel: () => void;
   onConfirm: () => void;
 }) {
+  const [typed, setTyped] = useState("");
+  const ready = typed.trim().toUpperCase() === typeToConfirm;
+
   useEffect(() => {
     function onKey(event: KeyboardEvent) {
       if (event.key === "Escape" && !pending) onCancel();
@@ -362,6 +368,21 @@ function ConfirmDialog({
           </h4>
           <p className="text-sm text-muted-foreground">{body}</p>
         </div>
+        {typeToConfirm ? (
+          <label className="grid gap-1.5 text-sm">
+            <span>Type {typeToConfirm} to confirm</span>
+            <input
+              type="text"
+              autoComplete="off"
+              autoCapitalize="characters"
+              spellCheck={false}
+              className="h-11 rounded-xl border border-border bg-background px-3"
+              disabled={pending}
+              value={typed}
+              onChange={(event) => setTyped(event.target.value)}
+            />
+          </label>
+        ) : null}
         <div className="flex justify-end gap-3">
           <button type="button" className="rounded-full px-4 py-2 text-sm" disabled={pending} onClick={onCancel}>
             Cancel
@@ -369,7 +390,7 @@ function ConfirmDialog({
           <button
             type="button"
             className="rounded-full bg-primary px-4 py-2 text-sm text-primary-foreground disabled:opacity-60"
-            disabled={pending}
+            disabled={pending || !ready}
             onClick={onConfirm}
           >
             {pending ? <Loader label={pendingLabel} className="size-4" /> : confirmLabel}

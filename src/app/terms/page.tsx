@@ -47,7 +47,8 @@ export default function TermsPage() {
       </Section>
       <Section title="Ending it">
         <p>
-          You can stop at any time and ask us to delete your account. We can close an account that
+          You can stop at any time and delete your account in your account settings. Orders that are
+          paid but not finished have to be completed or refunded first. We can close an account that
           breaks these terms. If the terms change, the new version appears here with its date.
           Questions go to the{" "}
           <Link href="/contact" className={textLink}>
