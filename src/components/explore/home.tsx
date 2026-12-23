@@ -6,6 +6,7 @@ import { ExploreShell } from "@/components/explore/shell";
 import { TripGrid } from "@/components/explore/trip-grid";
 import { Calendar, Draft, Meet, Tour } from "@/components/explore/widgets";
 import { centresOf, loadExploreCreators, loadPlaces, loadTrips, roadsOf, tripCard } from "@/lib/explore/load";
+import { organization } from "@/lib/explore/seo";
 import { siteUrl } from "@/lib/site";
 
 /** What a visitor sees at "/". Signed-in people get their own home. */
@@ -18,10 +19,7 @@ export async function ExploreHome() {
     <ExploreShell>
       <StructuredData
         data={{
-          "@type": "WebSite",
-          name: "Travelhues",
-          url: siteUrl,
-          potentialAction: { "@type": "SearchAction", target: `${siteUrl}/places?q={search_term_string}`, "query-input": "required name=search_term_string" },
+          "@graph": [organization, { "@type": "WebSite", name: "Travelhues", url: siteUrl, publisher: { "@id": organization["@id"] } }],
         }}
       />
       <Hero places={places.map(({ card, trips: here }) => ({ ...card, creators: [...new Set(here.map((trip) => trip.creator.name))].join(" ") }))} />

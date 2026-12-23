@@ -4,7 +4,7 @@ import { AppButton } from "@/components/explore/actions";
 import { Face, Picture } from "@/components/explore/picture";
 import { SampleBadge } from "@/components/sample-badge";
 import { savePitch, takePitch } from "@/lib/explore/pitches";
-import type { ExploreCreator, PlaceCard, Question, Trip, TripCard } from "@/lib/explore/types";
+import type { EntryCard, ExploreCreator, PlaceCard, Question, Trip, TripCard } from "@/lib/explore/types";
 
 export const count = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
@@ -77,6 +77,41 @@ export function Dock({ trip }: { trip: Trip }) {
         Save
       </AppButton>
     </div>
+  );
+}
+
+const longDate = (date: string) => new Date(`${date}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+
+/** Entry rules and what to arrange, with the day we last checked when we have it. */
+export function Know({ entry, title = "Know before you go" }: { entry: { cards: EntryCard[]; checkedOn: string }; title?: string }) {
+  if (entry.cards.length === 0) return null;
+  return (
+    <section className="in p">
+      <div className="top">
+        <h2>{title}</h2>
+        <p className="note">{entry.checkedOn ? `For Indian passports. Checked ${longDate(entry.checkedOn)}.` : "Check the official site for your passport."}</p>
+      </div>
+      <div className="know">
+        {entry.cards.map((card, index) => (
+          <details key={card.title} open={index === 0}>
+            <summary>
+              <b>{card.title}</b>
+              <span>{card.sub}</span>
+            </summary>
+            <ul>
+              {card.steps.map((step) => (
+                <li key={step}>{step}</li>
+              ))}
+            </ul>
+            {card.link ? (
+              <a href={card.link.url} target="_blank" rel="noopener">
+                {card.link.label}
+              </a>
+            ) : null}
+          </details>
+        ))}
+      </div>
+    </section>
   );
 }
 

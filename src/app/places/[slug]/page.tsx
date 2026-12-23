@@ -4,11 +4,12 @@ import { notFound } from "next/navigation";
 
 import { AppButton } from "@/components/explore/actions";
 import { Picture } from "@/components/explore/picture";
-import { Card, count, Person, Questions, StructuredData } from "@/components/explore/pieces";
+import { Card, count, Know, Person, Questions, StructuredData } from "@/components/explore/pieces";
 import { ExploreShell } from "@/components/explore/shell";
-import { loadPlaces, tripCard } from "@/lib/explore/load";
+import { loadEntry, loadPlaces, tripCard } from "@/lib/explore/load";
 import { planPitch } from "@/lib/explore/pitches";
 import { placeSlug } from "@/lib/explore/places";
+import { share } from "@/lib/explore/seo";
 import { siteUrl } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -17,16 +18,18 @@ const find = async (slug: string) => (await loadPlaces()).find(({ card }) => car
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const found = await find((await params).slug);
-  if (!found) return {};
+  if (!found) notFound();
   const { place, card, trips } = found;
   const best = place.facts.find((fact) => fact.title === "Best time")?.text.split(".")[0];
-  const title = `${place.name} itineraries by travel creators`;
+  // Only promise visa rules where we have checked ones to show.
+  const checked = !place.within && (await loadEntry(place.name)).checkedOn;
+  const title = `${place.name} itinerary, best time${checked ? " and visa for Indians" : " and map"}`;
   const description = `${place.line} ${count(trips.length, "day-by-day trip")} with a map.${best ? ` Best time to go: ${best}.` : ""}`;
   return {
     title,
     description,
     alternates: { canonical: `/places/${card.slug}` },
-    openGraph: { title, description, url: `/places/${card.slug}` },
+    openGraph: { ...share, title, description, url: `/places/${card.slug}` },
     ...(trips.every((trip) => trip.unlisted) ? { robots: { index: false } } : {}),
   };
 }
@@ -37,6 +40,7 @@ export default async function PlacePage({ params }: Props) {
   const found = places.find(({ card }) => card.slug === slug);
   if (!found) notFound();
   const { place, card, trips } = found;
+  const entry = place.within ? { cards: [], checkedOn: "" } : await loadEntry(place.name);
   const inside = places.filter((item) => item.place.within === place.name);
   const people = [...new Map(trips.map((trip) => [trip.creator.username, trip.creator])).values()];
   const questions = trips.flatMap((trip) => trip.about.questions).slice(0, 6);
@@ -98,6 +102,7 @@ export default async function PlacePage({ params }: Props) {
           ))}
         </div>
       </section>
+      <Know entry={entry} title={`Before you go to ${place.name}`} />
       {questions.length > 0 ? (
         <section className="p in">
           <div className="top">

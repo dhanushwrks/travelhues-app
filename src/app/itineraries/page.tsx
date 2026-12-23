@@ -4,12 +4,17 @@ import { StructuredData } from "@/components/explore/pieces";
 import { ExploreShell } from "@/components/explore/shell";
 import { TripGrid } from "@/components/explore/trip-grid";
 import { loadTrips, tripCard } from "@/lib/explore/load";
+import { share } from "@/lib/explore/seo";
 import { siteUrl } from "@/lib/site";
 
+const title = "Travel itineraries, 4 to 8 days, with maps";
+const description = "Day-by-day plans for Thailand, Japan, Vietnam, Bali and Kerala: where to go, at what time, how to get between stops and what to book.";
+
 export const metadata: Metadata = {
-  title: "Day-by-day itineraries by travel creators",
-  description: "Read real day plans with a map, times, how to get between stops and what to book. Pick one and make it yours.",
+  title,
+  description,
   alternates: { canonical: "/itineraries" },
+  openGraph: { ...share, title, description, url: "/itineraries", images: "/opengraph-image" },
 };
 
 export default async function ItinerariesPage() {
