@@ -91,48 +91,33 @@ function dayFromStory(story: Story, itinerary: Itinerary, index: number): Explor
   };
 }
 
-function creatorOf(story: Story): ExploreCreator {
-  const { username, displayName, bio, avatarUrl } = story.creator;
-  return {
-    username,
-    name: displayName,
-    first: displayName.split(" ")[0],
-    headline: story.summary,
-    bio,
-    face: mediaUrl(avatarUrl),
-    cover: mediaUrl(story.coverUrl),
-    packs: [],
-  };
-}
-
-/** Ready to show in public: free to read, at least two days, and something to do on each. */
-function complete(story: Story, itinerary: Itinerary) {
-  const open = new Set(story.spots.filter((spot) => !spot.locked && !spot.archived && spot.lat && spot.lng).map((spot) => spot.id));
+/** The creator as we wrote them, or as their profile says. */
+function creatorOf({ username, displayName, bio, avatarUrl }: Story["creator"], headline: string, cover: string): ExploreCreator {
   return (
-    !itinerary.archived &&
-    !itinerary.locked &&
-    !itinerary.purchaseOnly &&
-    itinerary.days.length > 1 &&
-    itinerary.days.every((day) => day.blocks.some((block) => block.kind === "spot" && open.has(block.spotId)))
+    writtenCreators.find((creator) => creator.username === username) ?? {
+      username,
+      name: displayName,
+      first: displayName.split(" ")[0],
+      headline,
+      bio,
+      face: mediaUrl(avatarUrl),
+      cover,
+      packs: [],
+    }
   );
 }
 
 function tripsFromStory(story: Story): Trip[] {
-  if (story.archived) return [];
-  const { username } = story.creator;
-  const sample = isSampleCreator(username);
-  const ready = story.itineraries.filter((itinerary) => complete(story, itinerary)).sort((a, b) => b.days.length - a.days.length);
   const place = story.destination.name;
   const destination = placeNamed(place)?.within ?? countryLabel(story.destination.country);
   const months = placeNamed(place)?.months ?? [];
-  // Our own sample stories hold several cuts of the same trip. One is enough.
-  return (sample ? ready.slice(0, 1) : ready).map((itinerary) => ({
+  return story.itineraries.map((itinerary) => ({
     slug: `${story.slug}-${itinerary.slug}`,
     title: itinerary.title.toLowerCase().includes(place.toLowerCase()) ? itinerary.title : `${place}: ${itinerary.title}`,
-    creator: writtenCreators.find((creator) => creator.username === username) ?? creatorOf(story),
+    creator: creatorOf(story.creator, story.summary, mediaUrl(story.coverUrl)),
     destination,
     photo: smaller(mediaUrl(itinerary.coverUrl || story.coverUrl)),
-    unlisted: sample,
+    unlisted: isSampleCreator(story.creator.username),
     style: itinerary.summary.replace(/\.$/, ""),
     route: [{ place, nights: itinerary.days.length - 1 }],
     about: {
@@ -146,6 +131,61 @@ function tripsFromStory(story: Story): Trip[] {
   }));
 }
 
+/** A trip a creator made in the app. Its stops have no position, so the map shows its places. */
+type AppTrip = {
+  slug: string;
+  title: string;
+  country: string;
+  /** Empty when the cover is a drawing inside the app. */
+  cover: string;
+  mood: string;
+  who: string;
+  stops: { place: string; nights: number }[];
+  places: { name: string; lat: number; lng: number }[];
+  days: { title: string; sub: string; place: string; stay: string; items: { name: string; sub: string; kind: string }[] }[];
+  creator: Story["creator"];
+};
+
+const appKinds: Record<string, StopKind> = { Place: "See", Reel: "See", Food: "Eat", Activity: "Do", Buy: "Shop", Tip: "Tip" };
+const whos = ["Couple", "Family", "Friends"] as const;
+
+function tripFromApp(row: AppTrip): Trip {
+  const places = row.places.map(({ name }) => name);
+  const drawing = places.map(drawingOf).find(Boolean) ?? "hero";
+  const cover = row.cover ? smaller(row.cover) : `/explore/${drawing}.svg`;
+  const months = placeNamed(places[0])?.months ?? [];
+  const last = row.days.length - 1;
+  return {
+    slug: row.slug,
+    title: row.title,
+    creator: creatorOf(row.creator, row.title, cover),
+    destination: placeNamed(places[0])?.within ?? row.country,
+    photo: row.cover ? cover : undefined,
+    art: drawing,
+    unlisted: isSampleCreator(row.creator.username),
+    who: whos.find((who) => who === row.who),
+    style: row.mood,
+    route: row.stops.length > 0 ? row.stops : [{ place: places[0], nights: last }],
+    centres: Object.fromEntries(row.places.map(({ name, lat, lng }) => [name, [lat, lng]])),
+    about: { title: `A ${row.days.length}-day ${row.country} itinerary`, text: [row.days.map((day) => day.title).join(", ")], best: monthsText(months), questions: [] },
+    months,
+    days: row.days.map((day, index) => ({
+      place: day.place,
+      title: day.title || day.place,
+      summary: day.sub || day.items.map((item) => item.name).join(", ") || day.place,
+      text: "",
+      ...(index === last ? {} : { stay: day.stay || `A room in ${day.place}` }),
+      stops: day.items.map((item) => ({
+        kind: appKinds[item.kind] ?? "See",
+        name: item.name,
+        note: item.sub,
+        ...(item.kind === "Activity" ? { book: `${item.name} ${day.place}` } : {}),
+      })),
+    })),
+  };
+}
+
+/** The trips Travelhues wrote, then the creators' trips picked in the admin panel. Nothing else is public here. */
 export const loadTrips = cache(async (): Promise<Trip[]> => {
   const written = writtenTrips.map((trip) => ({
     ...trip,
@@ -153,9 +193,11 @@ export const loadTrips = cache(async (): Promise<Trip[]> => {
     destination: placeNamed(trip.days[0].place)?.within ?? trip.days[0].place,
     unlisted: false,
   }));
-  const stories = await read<Story[]>("/stories");
+  const picked = await read<{ stories: Story[]; trips: AppTrip[] }>("/website/trips");
+  const theirs = picked ? [...picked.trips.map(tripFromApp), ...picked.stories.flatMap(tripsFromStory)] : [];
+  const ours = new Set(written.map((trip) => trip.slug));
   // Only what may be public leaves this file.
-  return [...written, ...(stories ?? []).flatMap(tripsFromStory)].map((trip) => ({ ...trip, days: trip.days.map(lockDay) }));
+  return [...written, ...theirs.filter((trip) => !ours.has(trip.slug))].map((trip) => ({ ...trip, days: trip.days.map(lockDay) }));
 });
 
 export async function loadTrip(slug: string) {
@@ -244,6 +286,7 @@ export function centresOf(trip: Trip): Record<string, [number, number]> {
   const stops = trip.days.flatMap((day) => day.stops.map((stop) => ({ ...stop, place: day.place })));
   return Object.fromEntries(
     [...new Set(trip.days.map((day) => day.place))].map((name) => {
+      if (trip.centres?.[name]) return [name, trip.centres[name]];
       const known = placeNamed(name);
       const stop = stops.find((item) => item.place === name && item.lat !== undefined) ?? stops.find((item) => item.lat !== undefined);
       return [name, [known?.lat ?? stop?.lat ?? 0, known?.lng ?? stop?.lng ?? 0]];

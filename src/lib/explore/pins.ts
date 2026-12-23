@@ -34,5 +34,7 @@ export function mapOf(trip: Pick<Trip, "days">, centres: Record<string, [number,
   }
   // One base: show every stop, numbered by its day.
   const pins = trip.days.flatMap((item, index) => fixedStops(item).map((stop) => ({ id: `day-${index + 1}`, label: String(index + 1), name: stop.name, sub: `Day ${index + 1}`, lat: stop.lat, lng: stop.lng, locked: stop.locked })));
-  return { pins, joined: false };
+  if (pins.length > 0) return { pins, joined: false };
+  const [lat, lng] = centres[places[0]];
+  return { pins: [{ id: "place", label: "", name: places[0], sub: "", lat, lng, showName: true }], joined: false };
 }
