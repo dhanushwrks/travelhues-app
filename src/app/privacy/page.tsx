@@ -5,6 +5,7 @@ import { Bullets, InfoPage, Section, textLink } from "@/components/info-page";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
+  description: "What Travelhues keeps about you, why, who else sees it and what you can do about it.",
   alternates: { canonical: "/privacy" },
 };
 

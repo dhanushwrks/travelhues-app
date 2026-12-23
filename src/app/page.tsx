@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -6,11 +7,12 @@ import type { ReactNode } from "react";
 import { CountrySearch } from "@/components/country-search";
 import { CreatorCard } from "@/components/creator-card";
 import { DestinationCard } from "@/components/destination-card";
+import { ExploreHome } from "@/components/explore/home";
 import { FlightDealCard } from "@/components/flight-deal-card";
 import { GlimpseRow } from "@/components/glimpse-row";
-import { LoginGateButton } from "@/components/login-prompt";
 import { SiteFooter } from "@/components/site-footer";
 import { countryName } from "@/lib/countries";
+import { share } from "@/lib/explore/seo";
 import { emptyLibrary, storyLikeTotals } from "@/lib/marks";
 import {
   loadCreators,
@@ -24,35 +26,42 @@ import {
 import { GUEST_SHORTS_LIMIT, getSession } from "@/lib/session";
 import type { Story } from "@/lib/types";
 
-const GUEST_DESTINATION_LIMIT = 3;
-const GUEST_CREATOR_LIMIT = 3;
 const CREATOR_PREVIEW_LIMIT = 4;
 const DESTINATION_PREVIEW_LIMIT = 4;
+
+const title = "Travelhues: day-by-day travel itineraries with maps";
+const description = "Read day-by-day itineraries for Thailand, Japan, Vietnam, Bali and Kerala, with a map, times, how to get around and what to book.";
+
+export const metadata: Metadata = {
+  title,
+  description,
+  alternates: { canonical: "/" },
+  openGraph: { ...share, title, description, url: "/" },
+};
+
 export default async function ExplorePage({
   searchParams,
 }: {
   searchParams: Promise<{ country?: string }>;
 }) {
   const session = await getSession();
-  if (session?.role === "tcc") redirect("/storefront");
-  if (session?.role === "admin") redirect("/admin");
-  const guest = !session;
-  const token = session?.token;
+  if (!session) return <ExploreHome />;
+  if (session.role === "tcc") redirect("/storefront");
+  if (session.role === "admin") redirect("/admin");
+  const { token } = session;
   const { country = "" } = await searchParams;
   const code = country.toUpperCase();
   const [countries, stories, library, person, huesFeed] = await Promise.all([
     loadEnabledCountries(),
     loadStories(token),
     loadLibrary(token),
-    token ? loadMe(token) : Promise.resolve(null),
+    loadMe(token),
     // Home hues are global discover — not tied to the destination country filter.
     loadGlimpses(token, undefined, undefined, 12),
   ]);
   const glimpses = huesFeed;
   const homeAirport = person?.homeAirport?.toUpperCase() ?? "";
-  const flightDeals = guest
-    ? []
-    : ((await loadFlightDeals(homeAirport || undefined, 4)) ?? []);
+  const flightDeals = (await loadFlightDeals(homeAirport || undefined, 4)) ?? [];
   const selected = countries.find((item) => item.code === code);
   const place = selected?.name ?? "";
   const visibleStories = (stories ?? []).filter((story) => {
@@ -66,11 +75,10 @@ export default async function ExplorePage({
     .filter((story) => story.itineraries.length > 0)
     .sort((a, b) => (likeTotals.get(b.slug) ?? 0) - (likeTotals.get(a.slug) ?? 0) || b.itineraries.length - a.itineraries.length);
   const rankedCreators = topCreators(visibleStories, likeTotals);
-  const previewLimit = guest ? GUEST_CREATOR_LIMIT : CREATOR_PREVIEW_LIMIT;
-  const rankedPreview = rankedCreators.slice(0, previewLimit);
+  const rankedPreview = rankedCreators.slice(0, CREATOR_PREVIEW_LIMIT);
   const creatorsPage = await loadCreators(token, {
     country: code || undefined,
-    limit: Math.max(previewLimit, 12),
+    limit: 12,
   });
   const creatorMeta = new Map(
     (creatorsPage?.items ?? []).map((item) => [item.username, item]),
@@ -83,10 +91,10 @@ export default async function ExplorePage({
       introVideoUrl: remote?.introVideoUrl?.trim() || "",
     };
   });
-  const first = guest ? "Wanderer" : session.displayName.split(" ")[0] || "there";
+  const first = session.displayName.split(" ")[0] || "there";
   const suggested = suggestCountries(countries);
   const shortPreview = (glimpses ?? []).slice(0, GUEST_SHORTS_LIMIT);
-  const destinationPreview = destinations.slice(0, guest ? GUEST_DESTINATION_LIMIT : DESTINATION_PREVIEW_LIMIT);
+  const destinationPreview = destinations.slice(0, DESTINATION_PREVIEW_LIMIT);
 
   return (
     <div className="h-full overflow-y-auto pb-8">
@@ -98,7 +106,7 @@ export default async function ExplorePage({
         <p className="text-base text-muted-foreground">Where are you wandering today?</p>
         <CountrySearch countries={countries} suggested={suggested} selected={selected ? code : ""} />
       </header>
-      {!guest && !homeAirport ? (
+      {!homeAirport ? (
         <p className="mt-4 px-5 text-sm text-muted-foreground">
           <Link href="/account/edit" className="font-medium text-primary underline">
             Set your home airport
@@ -110,7 +118,7 @@ export default async function ExplorePage({
           .
         </p>
       ) : null}
-      {!guest && homeAirport && flightDeals.length === 0 ? (
+      {homeAirport && flightDeals.length === 0 ? (
         <p className="mt-4 px-5 text-sm text-muted-foreground">
           No fares from {homeAirport} right now.{" "}
           <Link href="/deals" className="font-medium text-primary underline">
@@ -141,38 +149,26 @@ export default async function ExplorePage({
       <section className="mt-8 grid gap-3">
         <div className="flex items-center justify-between gap-3 px-5">
           <h2 className="font-display text-2xl">Hues</h2>
-          {!guest ? (
-            <Link href="/shorts" className="shrink-0 text-sm font-medium text-primary">
+          <Link href="/shorts" className="shrink-0 text-sm font-medium text-primary">
               View all
             </Link>
-          ) : null}
         </div>
         <GlimpseRow
           glimpses={shortPreview}
           country=""
-          guest={guest}
+          guest={false}
           moreAvailable={(glimpses ?? []).length > GUEST_SHORTS_LIMIT}
         />
       </section>
       <section className="mt-8">
         <div className="flex items-center justify-between gap-3 px-5">
           <h2 className="font-display text-2xl">Top destinations</h2>
-          {guest ? (
-            <LoginGateButton
-              className="shrink-0 text-sm font-medium text-primary"
-              title="Sign in to see more destinations"
-              body="Sign in to browse every destination with itineraries on Travelhues."
-            >
-              View all
-            </LoginGateButton>
-          ) : (
-            <Link
+          <Link
               href={selected ? `/destinations?country=${code}` : "/destinations"}
               className="shrink-0 text-sm font-medium text-primary"
             >
               View all
             </Link>
-          )}
         </div>
         {destinations.length === 0 ? (
           <p className="px-5 pt-4 text-sm text-muted-foreground">
@@ -182,21 +178,10 @@ export default async function ExplorePage({
           <CardRow>
             {destinationPreview.map((story) => (
               <li key={story.slug} className={cardWidth}>
-                <DestinationCard story={story} library={marks} guest={guest} />
+                <DestinationCard story={story} library={marks} guest={false} />
               </li>
             ))}
-            {guest ? (
-              <li className={cardWidth}>
-                <LoginGateButton
-                  className="flex h-full min-h-72 w-full items-center justify-center rounded-3xl border border-dashed border-foreground/25 px-6 text-center text-sm font-medium"
-                  title="Sign in to see more destinations"
-                  body="Sign in to browse every destination with itineraries on Travelhues."
-                >
-                  Login to view more
-                </LoginGateButton>
-              </li>
-            ) : (
-              <li className={cardWidth}>
+            <li className={cardWidth}>
                 <Link
                   href={selected ? `/destinations?country=${code}` : "/destinations"}
                   className="flex h-full min-h-72 items-center justify-center rounded-3xl border border-dashed border-foreground/25 px-6 text-center text-sm font-medium"
@@ -204,29 +189,18 @@ export default async function ExplorePage({
                   View all
                 </Link>
               </li>
-            )}
           </CardRow>
         )}
       </section>
       <section className="mt-8">
         <div className="flex items-center justify-between gap-3 px-5">
           <h2 className="font-display text-2xl">Top creators</h2>
-          {guest ? (
-            <LoginGateButton
-              className="shrink-0 text-sm font-medium text-primary"
-              title="Sign in to see all creators"
-              body="Sign in to browse every creator on Travelhues."
-            >
-              View all
-            </LoginGateButton>
-          ) : (
-            <Link
+          <Link
               href={selected ? `/creators?country=${code}` : "/creators"}
               className="shrink-0 text-sm font-medium text-primary"
             >
               View all
             </Link>
-          )}
         </div>
         {creators.length === 0 ? (
           <p className="px-5 pt-4 text-sm text-muted-foreground">No creators in this search yet.</p>
@@ -234,21 +208,10 @@ export default async function ExplorePage({
           <CardRow>
             {creators.map((creator) => (
               <li key={creator.username} className="w-72 shrink-0 snap-start">
-                <CreatorCard creator={creator} guest={guest} />
+                <CreatorCard creator={creator} guest={false} />
               </li>
             ))}
-            {guest ? (
-              <li className="w-72 shrink-0 snap-start">
-                <LoginGateButton
-                  className="flex h-full min-h-56 w-full items-center justify-center rounded-3xl border border-dashed border-foreground/25 px-6 text-center text-sm font-medium"
-                  title="Sign in to see all creators"
-                  body="Sign in to browse every creator on Travelhues."
-                >
-                  Login to view all
-                </LoginGateButton>
-              </li>
-            ) : (
-              <li className="w-72 shrink-0 snap-start">
+            <li className="w-72 shrink-0 snap-start">
                 <Link
                   href={selected ? `/creators?country=${code}` : "/creators"}
                   className="flex h-full min-h-56 items-center justify-center rounded-3xl border border-dashed border-foreground/25 px-6 text-center text-sm font-medium"
@@ -256,7 +219,6 @@ export default async function ExplorePage({
                   View all creators
                 </Link>
               </li>
-            )}
           </CardRow>
         )}
       </section>

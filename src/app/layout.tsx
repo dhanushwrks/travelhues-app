@@ -21,6 +21,8 @@ export const metadata: Metadata = {
   },
   description: "Plan your trip day by day and keep every booking in one place.",
   applicationName: "Travelhues",
+  openGraph: { siteName: "Travelhues", locale: "en_IN", type: "website" },
+  twitter: { card: "summary_large_image" },
   appleWebApp: {
     capable: true,
     title: "Travelhues",
@@ -61,7 +63,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         {role === "admin" ? (
           children
         ) : (
-          <AppShell role={role} username={username}>
+          <AppShell role={role} signedIn={jar.has("th_access")} username={username}>
             {children}
           </AppShell>
         )}

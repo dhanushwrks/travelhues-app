@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Titles, canonical links and "noindex" belong in <head>. Without this, Next streams them into the body.
+  htmlLimitedBots: /.*/,
   async redirects() {
     return [
       { source: "/shorts", destination: "/hues", permanent: false },

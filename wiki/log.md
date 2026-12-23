@@ -25,3 +25,36 @@ Added about, contact, affiliate disclosure and thirteen draft guides; rewrote pr
 ## [2026-12-22] update | Delete account
 
 The delete dialog says what goes and asks the person to type DELETE. Privacy and terms explain deletion in account settings. Publish together with the API change (travelhues-api `wiki/concepts/account-deletion.md`).
+
+## [2026-12-22] feature | Public explore pages
+
+Signed-out home, itineraries, places and creator storefronts, with a map, partner booking and an app pop-up. The app navigation is hidden on these pages (`src/lib/explore/paths.ts`). Details: [concepts/explore-pages.md](concepts/explore-pages.md).
+
+## [2026-12-22] feature | Map colours and a 3D trip map
+
+Flat maps use Travelhues colours, and trip maps can open in 3D. Details: [concepts/explore-pages.md](concepts/explore-pages.md).
+
+## [2026-12-22] feature | Locked stops and details pages
+
+Each day shows its first stop; the rest open the app pop-up and never reach the browser by name. Open stops have a page at `/itineraries/[slug]/[stop]`. Details: [concepts/explore-pages.md](concepts/explore-pages.md).
+
+## [2026-12-23] feature | The home picture moves
+
+`scripts/explore-art.mjs` now puts the motion inside the `hero*.svg` files, like the scene on travelhues.in: the plane, sun, hills, clouds, waves and palms. Adding `#still` to the address stops it, which the pause button uses. Reduced motion shows the resting picture. Trip pictures are unchanged. The plane's path (`way`) starts right of the heading and stays below the buttons on phones.
+
+## [2026-12-23] feature | Search engines can read the public pages
+
+- `htmlLimitedBots: /.*/` in `next.config.ts` keeps titles, canonical links and `noindex` in `<head>`. Next streamed them into the body before.
+- Titles say what people type (`src/lib/explore/seo.ts`). They do not say "by travel creators" while the profiles are samples.
+- Only sights have a stop page in search. Rides, airports and tips are `noindex`. A sight in two trips points to one page.
+- The app's own pages send `X-Robots-Tag: noindex` (`src/proxy.ts`, `isSearchPath`).
+- Public pages on travelhues.vercel.app go to app.travelhues.in for visitors who are not signed in.
+- Destination pages show the entry rules. The title mentions visas only where the API has checked rules.
+
+## [2026-12-23] fix | Public pages load in their own colours
+
+`src/app/loading.tsx` showed the signed-in app's placeholder everywhere. Public pages now use `components/explore/skeleton.tsx`: same header, warm colours and card shapes. `PublicPage` in `app-shell.tsx` says which one to show.
+
+## [2026-12-23] change | Creators' trips show only when picked
+
+`loadTrips` reads `/website/trips` instead of `/stories`: our own trips, then the creators' trips an admin picked. Trips made in the app show too; their stops have no position, so the map shows their places (`Trip.centres`). Without an answer from the API only our own trips show. The app's own pages still read `/stories`.
