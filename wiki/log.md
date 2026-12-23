@@ -46,3 +46,7 @@ Each day shows its first stop; the rest open the app pop-up and never reach the 
 - The app's own pages send `X-Robots-Tag: noindex` (`src/proxy.ts`, `isSearchPath`).
 - Public pages on travelhues.vercel.app go to app.travelhues.in for visitors who are not signed in.
 - Destination pages show the entry rules. The title mentions visas only where the API has checked rules.
+
+## [2026-12-23] fix | Public pages load in their own colours
+
+`src/app/loading.tsx` showed the signed-in app's placeholder everywhere. Public pages now use `components/explore/skeleton.tsx`: same header, warm colours and card shapes. `PublicPage` in `app-shell.tsx` says which one to show.
