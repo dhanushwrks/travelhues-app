@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <InfoPage title="Privacy Policy" intro="What Travelhues keeps about you, why, and who else sees it. Last updated 22 December 2026.">
+    <InfoPage title="Privacy Policy" intro="What Travelhues keeps about you, why, and who else sees it. Last updated 24 December 2026.">
       <Section title="What we keep">
         <Bullets
           items={[
@@ -19,6 +19,9 @@ export default function PrivacyPage() {
             "Your trips: places, dates, who is coming, notes, bookings, booking codes, and the tickets you add.",
             "What you save, follow and send in messages.",
             "Creators: the details of your page, services and trips.",
+            "When you connect Instagram while setting up a creator page: your account name, and how many followers, posts and usual likes you have, read once. For a YouTube channel you add: its name, subscribers and videos. We use them to decide on your page, and delete them with your account.",
+            "When you ask us to call: your name, phone number, email, the time you chose and your note. We delete them 30 days after we have dealt with it, or after 90 days.",
+            "When we email you an invite: your address and name, until the invite is used or runs out.",
             "Partner links you tap: which partner, from which screen, for which trip, and when.",
             "Technical records needed to run the service and stop misuse, such as your network address and errors.",
           ]}
@@ -34,7 +37,7 @@ export default function PrivacyPage() {
         <Bullets
           items={[
             "People you invite to a trip see that trip, with its bookings and tickets.",
-            "Companies that run the service for us: Supabase and Amazon Web Services store data, Vercel hosts this website.",
+            "Companies that run the service for us: Supabase and Amazon Web Services store data, Vercel hosts this website, Resend sends our emails.",
             "Google Maps finds places and routes.",
             "Google’s Gemini answers when you ask the assistant, or when you ask us to read a ticket. It gets what you typed or the ticket you picked, at that moment only.",
             "Anyone the law requires us to give it to.",

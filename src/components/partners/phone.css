@@ -1,0 +1,33 @@
+/* The phone on the partner page. Drawn after the app's own creator page. */
+.cell{--c-red:#e12e2f;--c-ink:#12232a;--c-mut:#5a6b72;--c-line:#e4eaec;position:relative;width:300px;height:620px;flex:none;border:9px solid #191b18;border-radius:46px;background:#f4f7f7;overflow:hidden;color:var(--c-ink);font:13px/1.4 var(--font-sora),system-ui,sans-serif;text-align:left;box-shadow:0 24px 60px #6b331f40}
+.cell *{box-sizing:border-box}.cell p,.cell b,.cell ul{margin:0;padding:0}.cell ul{list-style:none}
+.cell .island{position:absolute;z-index:3;top:9px;left:50%;width:78px;height:21px;margin-left:-39px;border-radius:20px;background:#191b18}
+.cell .bar{position:absolute;z-index:2;inset:0 0 auto;height:76px;padding:42px 16px 8px;background:#f4f7f7f2;font-weight:700;font-size:16px}
+.cell .scroll{padding:80px 12px 30px;display:grid;gap:10px;align-content:start}
+.cell .card{background:#fff;border:1px solid var(--c-line);border-radius:20px;overflow:hidden}
+.cell .cov{display:block;width:100%;height:96px;object-fit:cover}
+.cell .who{padding:0 14px 14px}.cell .who img{display:block;width:66px;height:66px;margin-top:-34px;border:4px solid #fff;border-radius:50%;background:#fff;position:relative}
+.cell small{display:block;color:var(--c-mut);font-size:11px;line-height:1.45}.cell .hl{display:block;margin:4px 0 3px;font-size:14px;line-height:1.3}
+.cell .tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}.cell .tags li{border-radius:12px;padding:3px 9px;background:#e2f1ec;color:#1f5a4b;font-size:11px;font-weight:600}
+.cell h4{margin:6px 4px 0;font:700 15px/1.3 var(--font-sora),system-ui,sans-serif;letter-spacing:0}
+.cell .row{display:flex;align-items:center;gap:11px;padding:10px}.cell .row+.row{border-top:1px solid var(--c-line)}.cell .row>span{flex:1;min-width:0}.cell .row b{display:block;font-size:13px;line-height:1.3}
+.cell .row img{width:58px;height:58px;border-radius:14px;object-fit:cover;flex:none}.cell .row em{font-style:normal;font-weight:700;color:#d4292a;font-size:12px}
+.cell .ic{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:#fdecea;color:var(--c-red)}.cell .ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cell .row>strong{font-size:13px;white-space:nowrap}
+.cell .on{background:#fff5f4}
+.cell .row strong svg{display:block;width:18px;height:18px;fill:none;stroke:#5a6b72;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cell .scene{position:absolute;inset:0}
+.cell .sheet{position:absolute;z-index:3;inset:auto 0 0;padding:20px 18px 26px;border-radius:26px 26px 0 0;background:#fff;box-shadow:0 -10px 40px #12232a33;display:grid;gap:10px}
+.cell .sheet>b{font-size:16px}.cell .sheet ol{margin:0;padding:0;list-style:none}.cell .sheet ol li{display:flex;gap:12px;padding:8px 0;border-top:1px solid var(--c-line)}.cell .sheet ol em{font-style:normal;font-weight:700;color:var(--c-red)}
+.cell .times{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cell .times li{padding:10px;border:1px solid var(--c-line);border-radius:14px;text-align:center;font-weight:600}.cell .times .picked{background:#fdecea;border-color:var(--c-red);color:#a51f20}
+.cell .go{display:block;padding:12px;border-radius:30px;background:var(--c-red);color:#fff;font-weight:700;text-align:center}
+@media(prefers-reduced-motion:no-preference){
+.cell .scene{animation:cell-in .45s cubic-bezier(.2,.8,.3,1)}
+.cell .pan{animation:cell-pan 4.2s 1.3s ease-in-out both}
+.cell .tap{animation:cell-tap .5s 1.7s ease-out}
+.cell .sheet{animation:cell-up .55s 2.2s cubic-bezier(.2,.9,.3,1) both}
+}
+@keyframes cell-in{from{opacity:0;transform:translateX(26px)}}
+@keyframes cell-pan{0%{transform:none}55%,100%{transform:translateY(-150px)}}
+@keyframes cell-tap{40%{background:#fdd9d5;transform:scale(.97)}}
+@keyframes cell-up{from{transform:translateY(105%)}}

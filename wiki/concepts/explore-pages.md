@@ -7,6 +7,9 @@ The public side of the web app. A visitor can search a destination, read a trip 
 | `/` | Signed out: the explore home. Signed in: the app home, as before |
 | `/itineraries`, `/itineraries/[slug]` | All trips, and one trip with its map, days, entry facts and questions |
 | `/places`, `/places/[slug]` | All places, and one place. `/places?q=` handles a search with no match |
+| `/partners` | For travel creators: a phone that shows a creator page (`phone-demo.tsx`, made-up creator), what both sides get, early access, app codes, a form to ask for a call. `?invite=` adds the button that opens the account, and keeps the address from other sites |
+| `/join/[token]` | A creator's invite: email, about you, accounts, last step, then congratulations and the app codes. Not for search engines. `/join/instagram` is where Instagram sends them back. |
+| `/get/android`, `/get/ios` | Where the QR codes point: the store page when `NEXT_PUBLIC_PLAY_STORE_URL` or `NEXT_PUBLIC_APP_STORE_URL` is set, else `/partners#app` |
 | `/creators/[username]` | A creator's storefront. `/creators` itself still needs sign-in |
 
 ## Where the content comes from

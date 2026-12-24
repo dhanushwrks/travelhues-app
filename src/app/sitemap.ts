@@ -9,7 +9,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const guides = publicGuides();
   const [trips, places] = await Promise.all([loadTrips(), loadPlaces()]);
   return [
-    ...["", "/itineraries", "/places", "/about", "/contact", "/affiliate-disclosure", "/privacy", "/terms"].map((path) => ({ url: `${siteUrl}${path}` })),
+    ...["", "/itineraries", "/places", "/partners", "/about", "/contact", "/affiliate-disclosure", "/privacy", "/terms"].map((path) => ({ url: `${siteUrl}${path}` })),
     ...trips.filter((trip) => !trip.unlisted).map((trip) => ({ url: `${siteUrl}/itineraries/${trip.slug}` })),
     ...[...sights(trips).values()].map(({ path }) => ({ url: `${siteUrl}${path}` })),
     ...places.filter((place) => place.trips.some((trip) => !trip.unlisted)).map(({ card }) => ({ url: `${siteUrl}/places/${card.slug}` })),

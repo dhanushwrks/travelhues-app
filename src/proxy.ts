@@ -33,6 +33,7 @@ function isPublicPath(pathname: string) {
   if (/^(\/(itineraries|places)(\/[^/]+){1,2})?\/opengraph-image/.test(pathname)) return true;
   if (pathname.startsWith("/join/")) return true;
   if (pathname.startsWith("/guides/")) return true;
+  if (/^\/get\/(android|ios)$/.test(pathname)) return true;
   if (pathname.startsWith("/auth/")) return true;
   if (pathname.startsWith("/search/")) return true;
   if (/^\/stories\/[^/]+\/[^/]+$/.test(pathname)) return true;

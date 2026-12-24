@@ -4,11 +4,8 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState } f
 
 import { Picture } from "@/components/explore/picture";
 import { apiBase } from "@/lib/api";
-import { disclosure } from "@/lib/site";
+import { disclosure, playStore } from "@/lib/site";
 import { supabaseKey, supabaseUrl } from "@/lib/supabase";
-
-/** The Play Store page, once the app is there. Until then people ask for an invite. */
-const playStore = process.env.NEXT_PUBLIC_PLAY_STORE_URL ?? "";
 
 /** What the pop-up says about the app, and the phone it draws. */
 export type Pitch = {

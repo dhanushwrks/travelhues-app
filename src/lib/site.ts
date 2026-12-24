@@ -7,6 +7,10 @@ export const oldHost = "travelhues.vercel.app";
 /** The address on the contact page. Empty until there is a real inbox behind it. */
 export const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "";
 
+/** The app's store pages, once it is there. Until then people ask for an invite. */
+export const playStore = process.env.NEXT_PUBLIC_PLAY_STORE_URL ?? "";
+export const appStore = process.env.NEXT_PUBLIC_APP_STORE_URL ?? "";
+
 /** The registered business, once there is one. Shown on the about and contact pages. */
 export const businessName = process.env.NEXT_PUBLIC_BUSINESS_NAME ?? "";
 
