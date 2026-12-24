@@ -50,6 +50,9 @@ export async function ExploreShell({ children }: { children: React.ReactNode }) 
           <div className="in">
             <p>{disclosure}</p>
             <ul>
+              <li>
+                <Link href="/partners">For creators</Link>
+              </li>
               {["about", "contact", "privacy", "terms"].map((page) => (
                 <li key={page}>
                   <a href={`https://travelhues.in/${page}`}>{page[0].toUpperCase() + page.slice(1)}</a>

@@ -17,8 +17,8 @@ const nextConfig: NextConfig = {
     ];
   },
   async rewrites() {
-    // Links the phone app and the API send out: invites, creators' pages and stories.
-    return ["join", "trip-invite", "u", "stories"].map((page) => ({ source: `/${page}/:path*`, destination: `/open/${page}/:path*` }));
+    // Links the phone app and the API send out: trip invites, creators' pages and stories. A creator's invite, /join/…, has its own page here.
+    return [{ source: "/join", destination: "/open/join" }, ...["trip-invite", "u", "stories"].map((page) => ({ source: `/${page}/:path*`, destination: `/open/${page}/:path*` }))];
   },
   async headers() {
     return [{ source: "/sw.js", headers: [{ key: "Cache-Control", value: "no-cache, no-store, must-revalidate" }] }];
