@@ -4,8 +4,9 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import { activityOffer, AppButton, stayOffer, useActions, type Pitch } from "@/components/explore/actions";
-import { Face } from "@/components/explore/picture";
+import { By } from "@/components/explore/pieces";
 import { TripMap } from "@/components/explore/trip-map";
+import { isOurs } from "@/lib/explore/creators";
 import { lockedCount, mapOf } from "@/lib/explore/pins";
 import { unlockPitch } from "@/lib/explore/pitches";
 import type { ExploreStop, Roads, Trip } from "@/lib/explore/types";
@@ -87,14 +88,13 @@ export function TripView({ trip, roads, centres, take }: { trip: Trip; roads?: R
               ))}
             </ol>
             <div className="own">
-              <div className="by">
-                <Face src={trip.creator.face} name={trip.creator.name} />
-                <Link href={`/creators/${trip.creator.username}`}>{trip.creator.name}</Link>
-              </div>
+              <By creator={trip.creator} />
               <p>{trip.creator.bio}</p>
-              <Link className="b w s" href={`/creators/${trip.creator.username}`}>
-                Visit {trip.creator.first}’s storefront
-              </Link>
+              {isOurs(trip.creator) ? null : (
+                <Link className="b w s" href={`/creators/${trip.creator.username}`}>
+                  See {trip.creator.first}’s page
+                </Link>
+              )}
             </div>
           </div>
           {trip.days.map((item, index) => (

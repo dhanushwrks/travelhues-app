@@ -161,12 +161,10 @@ export function Calendar({ trips, thisMonth }: { trips: TripCard[]; thisMonth: n
   );
 }
 
-/** Pick a creator, read about them, and tick off what they pack. */
+/** Pick a creator and read about them. */
 export function Meet({ people }: { people: { creator: ExploreCreator; trips: { slug: string; title: string }[] }[] }) {
   const [username, setUsername] = useState(people[0].creator.username);
-  const [packed, setPacked] = useState<Record<string, boolean>>({});
   const { creator, trips } = people.find((person) => person.creator.username === username) ?? people[0];
-  const ready = creator.packs.filter((item) => packed[`${username} ${item.name}`]).length;
   return (
     <>
       <div className="faces" role="group" aria-label="Creators">
@@ -193,42 +191,21 @@ export function Meet({ people }: { people: { creator: ExploreCreator; trips: { s
           </div>
           <div className="act">
             <Link className="b" href={`/creators/${username}`}>
-              Visit {creator.first}’s storefront
+              See {creator.first}’s page
             </Link>
           </div>
         </div>
-        {creator.packs.length > 0 ? (
-          <div className="bag">
-            <h4>What {creator.first} never leaves without</h4>
-            {creator.packs.map((item) => {
-              const key = `${username} ${item.name}`;
-              return (
-                <label key={key}>
-                  <input type="checkbox" checked={packed[key] ?? false} onChange={(event) => setPacked({ ...packed, [key]: event.target.checked })} />
-                  <span>
-                    <b>{item.name}</b>
-                    <span>{item.why}</span>
-                  </span>
-                </label>
-              );
-            })}
-            <p className="note" aria-live="polite">
-              {ready === creator.packs.length ? "All packed. Now pick a trip." : `${ready} of ${creator.packs.length} packed`}
-            </p>
-          </div>
-        ) : (
-          <div className="shot">
-            <Picture src={creator.cover} />
-          </div>
-        )}
+        <div className="shot">
+          <Picture src={creator.cover} />
+        </div>
       </div>
     </>
   );
 }
 
-export type DraftTrip = { destination: string; first: string; titles: string[] };
+export type DraftTrip = { destination: string; title: string; titles: string[] };
 
-/** A first draft from two answers, cut from a creator's trip. */
+/** A first draft from two answers, cut from one of the trips. */
 export function Draft({ trips }: { trips: DraftTrip[] }) {
   const [name, setName] = useState(trips[0].destination);
   const trip = trips.find((item) => item.destination === name) ?? trips[0];
@@ -267,7 +244,7 @@ export function Draft({ trips }: { trips: DraftTrip[] }) {
           <AppButton pitch={planPitch}>Plan a trip</AppButton>
         </div>
         <div>
-          <p className="note">An example based on {trip.first}’s trip. The app writes one for you.</p>
+          <p className="note">An example based on “{trip.title}”. The app writes one for you.</p>
           <ol className="week">
             {titles.map((title, index) => (
               <li key={`${name}-${title}`} style={{ animationDelay: `${index * 50}ms` }}>

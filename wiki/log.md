@@ -58,3 +58,7 @@ Each day shows its first stop; the rest open the app pop-up and never reach the 
 ## [2026-12-23] change | Creators' trips show only when picked
 
 `loadTrips` reads `/website/trips` instead of `/stories`: our own trips, then the creators' trips an admin picked. Trips made in the app show too; their stops have no position, so the map shows their places (`Trip.centres`). Without an answer from the API only our own trips show. The app's own pages still read `/stories`.
+
+## [2026-12-24] change | Only trips and places
+
+Sign-in and every page of the first web app are gone; their addresses lead to the home page. Links that the phone app and API send out open a page that leads to the app. Legal pages live on travelhues.in only. Our nine trips are "By Travelhues", without sample creators. Details: [concepts/explore-pages.md](concepts/explore-pages.md).

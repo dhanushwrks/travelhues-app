@@ -12,14 +12,3 @@ export function mediaUrl(path: string) {
   }
   return `${apiBase}${path}`;
 }
-
-export async function apiMessage(response: Response) {
-  try {
-    const body = (await response.json()) as { message?: string | string[] };
-    if (Array.isArray(body.message)) return body.message.join(" ");
-    if (body.message) return body.message;
-  } catch {
-    return "Could not reach Travelhues";
-  }
-  return "Could not reach Travelhues";
-}

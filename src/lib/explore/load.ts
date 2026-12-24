@@ -3,7 +3,7 @@ import { cache } from "react";
 import { apiBase, mediaUrl } from "@/lib/api";
 import { commuteModeLabel, formatCommuteDistance, formatCommuteMinutes } from "@/lib/commute";
 import { countryLabel } from "@/lib/countries";
-import { writtenCreators } from "@/lib/explore/creators";
+import { isOurs, travelhues } from "@/lib/explore/creators";
 import { writtenEntry } from "@/lib/explore/entry";
 import { lockDay } from "@/lib/explore/lock";
 import { drawingOf, placeSlug, writtenPlaces } from "@/lib/explore/places";
@@ -11,11 +11,13 @@ import roads from "@/lib/explore/roads.json";
 import { writtenTrips } from "@/lib/explore/trips";
 import type { EntryCard, ExploreCreator, ExploreDay, ExploreStop, Place, PlaceCard, Roads, StopKind, Trip, TripCard } from "@/lib/explore/types";
 import { isSampleCreator } from "@/lib/sample-creators";
-import { PUBLIC_CACHE_SECONDS } from "@/lib/server-cache";
 import type { CommuteLeg, Itinerary, SpotType, Story } from "@/lib/types";
 
 const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const kinds: Record<SpotType, StopKind> = { stay: "Stay", food: "Eat", activity: "Do", sightseeing: "See", shop: "Shop", rental: "Go" };
+
+/** How long an answer of the API is kept, in seconds. */
+const PUBLIC_CACHE_SECONDS = 600;
 
 /** Public API data. A page still works with our own trips when the API does not answer. */
 async function read<T>(path: string): Promise<T | null> {
@@ -91,21 +93,15 @@ function dayFromStory(story: Story, itinerary: Itinerary, index: number): Explor
   };
 }
 
-/** The creator as we wrote them, or as their profile says. */
-function creatorOf({ username, displayName, bio, avatarUrl }: Story["creator"], headline: string, cover: string): ExploreCreator {
-  return (
-    writtenCreators.find((creator) => creator.username === username) ?? {
-      username,
-      name: displayName,
-      first: displayName.split(" ")[0],
-      headline,
-      bio,
-      face: mediaUrl(avatarUrl),
-      cover,
-      packs: [],
-    }
-  );
-}
+const creatorOf = ({ username, displayName, bio, avatarUrl }: Story["creator"], headline: string, cover: string): ExploreCreator => ({
+  username,
+  name: displayName,
+  first: displayName.split(" ")[0],
+  headline,
+  bio,
+  face: mediaUrl(avatarUrl),
+  cover,
+});
 
 function tripsFromStory(story: Story): Trip[] {
   const place = story.destination.name;
@@ -189,7 +185,7 @@ function tripFromApp(row: AppTrip): Trip {
 export const loadTrips = cache(async (): Promise<Trip[]> => {
   const written = writtenTrips.map((trip) => ({
     ...trip,
-    creator: writtenCreators.find((creator) => creator.username === trip.creator)!,
+    creator: travelhues,
     destination: placeNamed(trip.days[0].place)?.within ?? trip.days[0].place,
     unlisted: false,
   }));
@@ -246,8 +242,9 @@ export async function loadPlaces(): Promise<{ place: Place; card: PlaceCard; tri
     });
 }
 
+/** Creators with a trip picked for the site. */
 export async function loadExploreCreators() {
-  const trips = await loadTrips();
+  const trips = (await loadTrips()).filter((trip) => !isOurs(trip.creator));
   const all = new Map<string, { creator: ExploreCreator; trips: Trip[] }>();
   for (const trip of trips) {
     const entry = all.get(trip.creator.username) ?? { creator: trip.creator, trips: [] };

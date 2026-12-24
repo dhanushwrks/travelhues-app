@@ -4,14 +4,14 @@ import type { ExploreCreator, Trip } from "@/lib/explore/types";
 /** Words for the "install the app" pop-up, by what someone wanted to do. */
 export const explorePitch: Pitch = {
   title: "Keep exploring in the app",
-  points: ["Browse every trip and creator", "Save the ones you like", "Change any day to suit you"],
+  points: ["Browse every trip", "Save the ones you like", "Change any day to suit you"],
   picture: "/explore/krabi.svg",
   screen: "Trips for you",
   rows: [
-    ["Mira Sen", "Tokyo and Kyoto, first time"],
-    ["Dewi Putri", "Ubud paths and Uluwatu cliffs"],
-    ["Linh Tran", "Hanoi streets, Hoi An lanterns"],
-    ["Rohan Iyer", "Kerala with family"],
+    ["Japan", "Tokyo and Kyoto, first time"],
+    ["Bali", "Ubud paths and Uluwatu cliffs"],
+    ["Vietnam", "Hanoi streets, Hoi An lanterns"],
+    ["Kerala", "Kerala with family"],
   ],
 };
 
@@ -76,12 +76,4 @@ export const helpPitch = (creator: ExploreCreator): Pitch => ({
   picture: creator.cover,
   screen: `Message ${creator.first}`,
   rows: [["You", "Is two nights enough?"]],
-});
-
-export const packPitch = (creator: ExploreCreator): Pitch => ({
-  title: `See what ${creator.first} packs`,
-  points: ["Open the full list in the app", "Add things to your own trip"],
-  picture: creator.cover,
-  screen: "Packing list",
-  rows: creator.packs.map((item) => ["To pack", item.name]),
 });

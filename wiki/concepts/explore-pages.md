@@ -1,25 +1,28 @@
 # Explore pages
 
-The public side of the web app. A visitor can search a destination, read a trip on a map and open a creator's storefront. Anything that needs an account opens a pop-up about the app.
+The whole site. A visitor can search a destination and read a trip on a map. Anything that needs an account opens a pop-up about the app.
 
 | Path | What it shows |
 |------|---------------|
-| `/` | Signed out: the explore home. Signed in: the app home, as before |
+| `/` | Home |
 | `/itineraries`, `/itineraries/[slug]` | All trips, and one trip with its map, days, entry facts and questions |
 | `/places`, `/places/[slug]` | All places, and one place. `/places?q=` handles a search with no match |
-| `/creators/[username]` | A creator's storefront. `/creators` itself still needs sign-in |
+| `/creators/[username]` | A creator with a trip picked in the admin panel. Our own trips say "By Travelhues" and have no such page |
+| `/join`, `/trip-invite/…`, `/u/…`, `/stories/…` | Links the phone app and the API send out. `/open/[...path]` says what it is and opens the app |
+| `/about`, `/contact`, `/privacy`, `/terms`, `/affiliate-disclosure` | Go to travelhues.in |
+| Pages of the first web app | Go to `/` (`next.config.ts`) |
 
 ## Where the content comes from
 
-- Written trips, places, creators and entry facts: `src/lib/explore/{trips,places,creators,entry}.ts`.
-- Creator stories from the API join them in `load.ts`. An unfinished itinerary is left out. A sample creator shows only the longest one.
+- Written trips, places and entry facts: `src/lib/explore/{trips,places,entry}.ts`.
+- Creators' trips picked in the admin panel join them in `load.ts`, from `/website/trips`.
 - Thailand entry facts come from the API. Other countries link to official sites.
 - Drawings are made by `scripts/explore-art.mjs`. Edit the script and run it again; do not edit the SVG files.
 - `scripts/upload-trip-art.mjs` copies the place drawings to the public `trip-art` bucket as WebP, for the app. The web pages keep their own SVG files.
 - Road paths for written trips are stored in `roads.json` (OpenStreetMap). API trips ask Google once a day per browser.
 - `lockDay` (`src/lib/explore/lock.ts`) runs on the server for every trip: the first stop that is not a tip stays open, the others keep only kind, time and pin. A day's `summary` stays public, so do not name locked stops in it.
 - Text for the open stops of our own trips is in `stop-notes.ts`, by "slug/day"; creators' stops use their own words and photo.
-- Map colours live in `quietMapStyle` (`src/components/maps.tsx`) and apply to every flat map. "See it in 3D" opens Google's 3D map (`trip-map-3d.tsx`); it loads on tap because each opening is billed. Its imagery cannot be recoloured, and buildings exist only in some countries (Japan yes, Thailand hills only).
+- Map colours live in `quietMapStyle` (`src/lib/explore/google-maps.ts`) and apply to every flat map. "See it in 3D" opens Google's 3D map (`trip-map-3d.tsx`); it loads on tap because each opening is billed. Its imagery cannot be recoloured, and buildings exist only in some countries (Japan yes, Thailand hills only).
 
 ## Rules
 
@@ -32,3 +35,7 @@ The public side of the web app. A visitor can search a destination, read a trip 
 
 - `NEXT_PUBLIC_SITE_URL`: the address used in canonical links and the sitemap.
 - `NEXT_PUBLIC_PLAY_STORE_URL`: when set, the pop-up links to Google Play. Until then it takes an email for a test invite.
+
+## Google sign-in of the phone app
+
+It returns to this site with a token after `#`. The script in `layout.tsx` hands it back to the app. Keep it.
