@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import { useEffect, useMemo, useRef, useState } from "react";
 
-import { loadGoogleMaps, quietMapOptions } from "@/components/maps";
+import { loadGoogleMaps, quietMapOptions } from "@/lib/explore/google-maps";
 
 export type Pin = { id: string; label: string; name: string; sub: string; lat: number; lng: number; showName?: boolean; locked?: boolean };
 

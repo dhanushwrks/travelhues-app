@@ -36,7 +36,6 @@ export type Question = { ask: string; answer: string };
 export type WrittenTrip = {
   slug: string;
   title: string;
-  creator: string;
   /** A drawing in public/explore. */
   art?: string;
   who?: "Couple" | "Family" | "Friends";
@@ -48,7 +47,7 @@ export type WrittenTrip = {
   days: ExploreDay[];
 };
 
-export type Trip = Omit<WrittenTrip, "creator"> & {
+export type Trip = WrittenTrip & {
   creator: ExploreCreator;
   /** The country or region people search for: Thailand, Bali, Kerala. */
   destination: string;
@@ -68,7 +67,6 @@ export type ExploreCreator = {
   /** Empty when they have no picture. */
   face: string;
   cover: string;
-  packs: { name: string; why: string }[];
 };
 
 export type Place = {

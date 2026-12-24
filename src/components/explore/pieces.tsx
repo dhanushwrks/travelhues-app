@@ -3,6 +3,7 @@ import Link from "next/link";
 import { AppButton } from "@/components/explore/actions";
 import { Face, Picture } from "@/components/explore/picture";
 import { SampleBadge } from "@/components/sample-badge";
+import { isOurs } from "@/lib/explore/creators";
 import { savePitch, takePitch } from "@/lib/explore/pitches";
 import type { EntryCard, ExploreCreator, PlaceCard, Question, Trip, TripCard } from "@/lib/explore/types";
 
@@ -12,7 +13,7 @@ export function By({ creator }: { creator: TripCard["creator"] }) {
   return (
     <div className="by">
       <Face src={creator.face} name={creator.name} />
-      <Link href={`/creators/${creator.username}`}>{creator.name}</Link>
+      {isOurs(creator) ? <span>By {creator.name}</span> : <Link href={`/creators/${creator.username}`}>{creator.name}</Link>}
     </div>
   );
 }

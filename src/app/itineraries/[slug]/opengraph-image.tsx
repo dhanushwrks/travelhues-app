@@ -9,7 +9,7 @@ export default async function TripImage({ params }: { params: Promise<{ slug: st
   const trip = await loadTrip((await params).slug);
   const days = trip?.days ?? [];
   return sharePicture({
-    title: trip?.title ?? "Trips made by creators",
+    title: trip?.title ?? "Trips, day by day",
     note: trip ? `${days.length} days, with a map` : "Day by day, with a map",
     rows: days.map((day, index) => ({ label: `Day ${index + 1}`, text: day.title })),
   });

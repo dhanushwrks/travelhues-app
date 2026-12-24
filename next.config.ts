@@ -1,61 +1,27 @@
 import type { NextConfig } from "next";
 
+/** Pages of the first web app. The phone app has these now. */
+const oldPages = ["account", "admin", "auth", "deals", "destinations", "glimpse", "guides", "hues", "login", "plans", "search", "shorts", "signup", "storefront", "studio", "trips"];
+
+const home = "https://travelhues.in";
+
 const nextConfig: NextConfig = {
   // Titles, canonical links and "noindex" belong in <head>. Without this, Next streams them into the body.
   htmlLimitedBots: /.*/,
   async redirects() {
     return [
-      { source: "/shorts", destination: "/hues", permanent: false },
-      { source: "/shorts/:path*", destination: "/hues/:path*", permanent: false },
-      { source: "/trips", destination: "/plans", permanent: false },
-      { source: "/trips/:path*", destination: "/plans/:path*", permanent: false },
-      { source: "/glimpse", destination: "/hues", permanent: false },
-      { source: "/glimpse/new", destination: "/hues/new", permanent: false },
+      ...oldPages.map((page) => ({ source: `/${page}/:path*`, destination: "/", permanent: false })),
+      { source: "/creators", destination: "/", permanent: false },
+      ...["about", "contact", "privacy", "terms"].map((page) => ({ source: `/${page}`, destination: `${home}/${page}`, permanent: true })),
+      { source: "/affiliate-disclosure", destination: `${home}/about#partner-links`, permanent: true },
     ];
+  },
+  async rewrites() {
+    // Links the phone app and the API send out: invites, creators' pages and stories.
+    return ["join", "trip-invite", "u", "stories"].map((page) => ({ source: `/${page}/:path*`, destination: `/open/${page}/:path*` }));
   },
   async headers() {
-    return [
-      {
-        source: "/sw.js",
-        headers: [
-          { key: "Content-Type", value: "application/javascript; charset=utf-8" },
-          { key: "Cache-Control", value: "no-cache, no-store, must-revalidate" },
-          { key: "Service-Worker-Allowed", value: "/" },
-        ],
-      },
-    ];
-  },
-  images: {
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "images.unsplash.com",
-      },
-      {
-        protocol: "http",
-        hostname: "localhost",
-        port: "4000",
-      },
-      {
-        protocol: "http",
-        hostname: "127.0.0.1",
-        port: "4000",
-      },
-      {
-        protocol: "http",
-        hostname: "127.0.0.1",
-        port: "4001",
-      },
-      {
-        protocol: "http",
-        hostname: "13.235.93.245",
-        port: "4000",
-      },
-      {
-        protocol: "https",
-        hostname: "13.235.93.245.sslip.io",
-      },
-    ],
+    return [{ source: "/sw.js", headers: [{ key: "Cache-Control", value: "no-cache, no-store, must-revalidate" }] }];
   },
 };
 

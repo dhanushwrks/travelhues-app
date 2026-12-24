@@ -6,6 +6,7 @@ import { AppButton } from "@/components/explore/actions";
 import { Picture } from "@/components/explore/picture";
 import { Card, count, Know, Person, Questions, StructuredData } from "@/components/explore/pieces";
 import { ExploreShell } from "@/components/explore/shell";
+import { isOurs } from "@/lib/explore/creators";
 import { loadEntry, loadPlaces, tripCard } from "@/lib/explore/load";
 import { planPitch } from "@/lib/explore/pitches";
 import { placeSlug } from "@/lib/explore/places";
@@ -42,7 +43,7 @@ export default async function PlacePage({ params }: Props) {
   const { place, card, trips } = found;
   const entry = place.within ? { cards: [], checkedOn: "" } : await loadEntry(place.name);
   const inside = places.filter((item) => item.place.within === place.name);
-  const people = [...new Map(trips.map((trip) => [trip.creator.username, trip.creator])).values()];
+  const people = [...new Map(trips.filter((trip) => !isOurs(trip.creator)).map((trip) => [trip.creator.username, trip.creator])).values()];
   const questions = trips.flatMap((trip) => trip.about.questions).slice(0, 6);
   const url = `${siteUrl}/places/${card.slug}`;
   return (
@@ -111,16 +112,19 @@ export default async function PlacePage({ params }: Props) {
           <Questions questions={questions} />
         </section>
       ) : null}
-      <section className="p in end">
-        <div className="top">
-          <h2>Creators who know {place.name}</h2>
-        </div>
-        <div className="people">
-          {people.map((creator) => (
-            <Person key={creator.username} creator={creator} trips={trips.filter((trip) => trip.creator.username === creator.username)} />
-          ))}
-        </div>
-      </section>
+      {people.length > 0 ? (
+        <section className="p in">
+          <div className="top">
+            <h2>Creators who know {place.name}</h2>
+          </div>
+          <div className="people">
+            {people.map((creator) => (
+              <Person key={creator.username} creator={creator} trips={trips.filter((trip) => trip.creator.username === creator.username)} />
+            ))}
+          </div>
+        </section>
+      ) : null}
+      <div className="end" />
     </ExploreShell>
   );
 }

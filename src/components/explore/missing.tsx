@@ -8,7 +8,7 @@ export function Missing() {
       <section className="p in">
         <div className="none">
           <h1 className="smaller">That page is not here</h1>
-          <p>The trip may have moved, or its creator took it down.</p>
+          <p>It may have moved, or been taken down.</p>
           <Link className="b" href="/itineraries">
             See all trips
           </Link>

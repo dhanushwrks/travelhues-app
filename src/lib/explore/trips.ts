@@ -1,7 +1,7 @@
 import type { WrittenTrip } from "@/lib/explore/types";
 
 /**
- * Trips we wrote under our sample creators, shown on the public pages. Facts come
+ * Trips we wrote ourselves, shown on the public pages. Facts come
  * from Wikivoyage, read on 22 December 2026; road distances from OpenStreetMap.
  * Seasons, times and driving hours were not checked against a second source. Times
  * of day are suggestions.
@@ -10,7 +10,6 @@ export const writtenTrips: WrittenTrip[] = [
   {
     slug: "tokyo-kyoto",
     title: "Tokyo and Kyoto, first time",
-    creator: "mira-sen",
     art: "kyoto",
     who: "Couple",
     style: "Temples, food, early mornings",
@@ -197,7 +196,6 @@ export const writtenTrips: WrittenTrip[] = [
   {
     slug: "ubud-uluwatu",
     title: "Ubud paths and Uluwatu cliffs",
-    creator: "dewi-putri",
     art: "ubud",
     who: "Couple",
     style: "Rice fields, temples, sunsets",
@@ -360,7 +358,6 @@ export const writtenTrips: WrittenTrip[] = [
   {
     slug: "hanoi-hoi-an",
     title: "Hanoi streets, Hoi An lanterns",
-    creator: "linh-tran",
     art: "hoi-an",
     who: "Friends",
     style: "Street food, bicycles, old towns",
@@ -546,7 +543,6 @@ export const writtenTrips: WrittenTrip[] = [
   {
     slug: "kerala-family",
     title: "Kerala with family: sea, tea, backwaters",
-    creator: "rohan-iyer",
     art: "munnar",
     who: "Family",
     style: "Easy pace, vegetarian friendly",
@@ -719,7 +715,6 @@ export const writtenTrips: WrittenTrip[] = [
   {
     slug: "krabi-koh-lanta",
     title: "Krabi and Koh Lanta, no rush",
-    creator: "ploy-suwan",
     art: "krabi",
     who: "Couple",
     style: "Beaches, snorkelling, slow days",
@@ -938,7 +933,6 @@ export const writtenTrips: WrittenTrip[] = [
   {
     slug: "bangkok-phuket-family",
     title: "Bangkok and Phuket with family",
-    creator: "rohan-iyer",
     art: "phuket",
     who: "Family",
     style: "Easy pace, vegetarian friendly",
@@ -1164,7 +1158,6 @@ export const writtenTrips: WrittenTrip[] = [
   {
     slug: "chiang-mai-pai",
     title: "Chiang Mai and Pai, the slow north",
-    creator: "arun-patel",
     art: "chiang-mai",
     who: "Couple",
     style: "Temples, cafés, slow days",
@@ -1375,7 +1368,6 @@ export const writtenTrips: WrittenTrip[] = [
   {
     slug: "bangkok-food",
     title: "Bangkok food in three nights",
-    creator: "ploy-suwan",
     art: "bangkok",
     who: "Friends",
     style: "Street food, markets, late nights",
@@ -1514,7 +1506,6 @@ export const writtenTrips: WrittenTrip[] = [
   {
     slug: "bangkok-ayutthaya",
     title: "Bangkok and Ayutthaya long weekend",
-    creator: "rohan-iyer",
     art: "ayutthaya",
     who: "Friends",
     style: "History on a budget",
