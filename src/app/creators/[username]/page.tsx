@@ -8,7 +8,7 @@ import { Card } from "@/components/explore/pieces";
 import { ExploreShell } from "@/components/explore/shell";
 import { SampleBadge } from "@/components/sample-badge";
 import { loadExploreCreators, loadServices, tripCard } from "@/lib/explore/load";
-import { followPitch, helpPitch, packPitch } from "@/lib/explore/pitches";
+import { followPitch, helpPitch } from "@/lib/explore/pitches";
 import { placeSlug } from "@/lib/explore/places";
 import { isSampleCreator } from "@/lib/sample-creators";
 
@@ -46,8 +46,8 @@ export default async function CreatorPage({ params }: Props) {
   return (
     <ExploreShell>
       <div className="in">
-        <Link className="back" href="/#creators">
-          Back to creators
+        <Link className="back" href="/itineraries">
+          All trips
         </Link>
         <div className="cover">
           <Picture src={creator.cover} eager />
@@ -94,26 +94,6 @@ export default async function CreatorPage({ params }: Props) {
                 <p>{offer.text(creator.first)}</p>
                 <AppButton pitch={helpPitch(creator)} className="b w s">
                   {offer.button}
-                </AppButton>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
-      {creator.packs.length > 0 ? (
-        <section className="p in">
-          <div className="top">
-            <h2>What {creator.first} packs</h2>
-          </div>
-          <ul className="picks">
-            {creator.packs.map((item) => (
-              <li key={item.name}>
-                <div>
-                  {item.name}
-                  <span>{item.why}</span>
-                </div>
-                <AppButton pitch={packPitch(creator)} className="b w s">
-                  See it
                 </AppButton>
               </li>
             ))}

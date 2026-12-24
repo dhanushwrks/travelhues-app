@@ -9,7 +9,7 @@ export default async function PlaceImage({ params }: { params: Promise<{ slug: s
   const { slug } = await params;
   const found = (await loadPlaces()).find(({ card }) => card.slug === slug);
   return sharePicture({
-    title: found ? `${found.place.name} itineraries` : "Trips made by creators",
+    title: found ? `${found.place.name} itineraries` : "Trips, day by day",
     note: "Day by day, with a map",
     rows: (found?.trips ?? []).map((trip) => ({ label: `${trip.days.length} days`, text: trip.title })),
   });

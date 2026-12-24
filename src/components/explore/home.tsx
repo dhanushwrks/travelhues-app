@@ -5,11 +5,12 @@ import { Places, StructuredData } from "@/components/explore/pieces";
 import { ExploreShell } from "@/components/explore/shell";
 import { TripGrid } from "@/components/explore/trip-grid";
 import { Calendar, Draft, Meet, Tour } from "@/components/explore/widgets";
+import { isOurs } from "@/lib/explore/creators";
 import { centresOf, loadExploreCreators, loadPlaces, loadTrips, roadsOf, tripCard } from "@/lib/explore/load";
 import { organization } from "@/lib/explore/seo";
 import { siteUrl } from "@/lib/site";
 
-/** What a visitor sees at "/". Signed-in people get their own home. */
+/** What a visitor sees at "/". */
 export async function ExploreHome() {
   const [trips, places, people] = await Promise.all([loadTrips(), loadPlaces(), loadExploreCreators()]);
   const destinations = places.filter(({ place }) => !place.within);
@@ -22,7 +23,7 @@ export async function ExploreHome() {
           "@graph": [organization, { "@type": "WebSite", name: "Travelhues", url: siteUrl, publisher: { "@id": organization["@id"] } }],
         }}
       />
-      <Hero places={places.map(({ card, trips: here }) => ({ ...card, creators: [...new Set(here.map((trip) => trip.creator.name))].join(" ") }))} />
+      <Hero places={places.map(({ card, trips: here }) => ({ ...card, creators: [...new Set(here.filter((trip) => !isOurs(trip.creator)).map((trip) => trip.creator.name))].join(" ") }))} />
       <section className="p in">
         <Tour
           trips={firsts
@@ -31,7 +32,7 @@ export async function ExploreHome() {
         />
       </section>
       <section className="p in" id="trips">
-        <TripGrid trips={cards} limit={8} heading={<h2>Trips made by creators</h2>} />
+        <TripGrid trips={cards} limit={8} heading={<h2>Trips, day by day</h2>} />
       </section>
       <section className="p in">
         <Calendar trips={firsts.map(tripCard).filter((trip) => trip.months.length > 0)} thisMonth={new Date().getMonth() + 1} />
@@ -42,12 +43,14 @@ export async function ExploreHome() {
         </div>
         <Places places={destinations.map(({ card }) => card)} />
       </section>
-      <section className="p in" id="creators">
-        <div className="top">
-          <h2>Meet the creators</h2>
-        </div>
-        <Meet people={people.map(({ creator, trips: own }) => ({ creator, trips: own.map(({ slug, title }) => ({ slug, title })) }))} />
-      </section>
+      {people.length > 0 ? (
+        <section className="p in" id="creators">
+          <div className="top">
+            <h2>Meet the creators</h2>
+          </div>
+          <Meet people={people.map(({ creator, trips: own }) => ({ creator, trips: own.map(({ slug, title }) => ({ slug, title })) }))} />
+        </section>
+      ) : null}
       <section className="p in">
         <div className="top">
           <h2>Guides, place by place</h2>
@@ -76,7 +79,7 @@ export async function ExploreHome() {
           })}
         </ul>
       </section>
-      <Draft trips={firsts.map((trip) => ({ destination: trip.destination, first: trip.creator.first, titles: trip.days.map((day) => day.title) }))} />
+      <Draft trips={firsts.map((trip) => ({ destination: trip.destination, title: trip.title, titles: trip.days.map((day) => day.title) }))} />
     </ExploreShell>
   );
 }

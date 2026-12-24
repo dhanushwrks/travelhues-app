@@ -40,7 +40,7 @@ export default async function PlacesPage({ searchParams }: Props) {
           </Link>
           <div className="none">
             <h1 className="smaller">No trips for “{asked}” yet</h1>
-            <p>Creators are adding places all the time. Tell us where to send news when this one is ready.</p>
+            <p>We are adding places all the time. Tell us where to send news when this one is ready.</p>
             <div className="act">
               <AppButton pitch={notifyPitch(asked)}>Tell me when it is ready</AppButton>
               <Link className="b w" href="/itineraries">

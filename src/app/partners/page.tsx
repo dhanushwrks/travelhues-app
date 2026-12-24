@@ -60,7 +60,7 @@ const forTravellers = [
 export default async function PartnersPage({ searchParams }: Props) {
   const token = tokenFrom((await searchParams).invite);
   const until = await openUntil(token);
-  const start = until ? { href: `/join/${token}`, label: "Set up my page" } : { href: "/join", label: "Ask to join" };
+  const start = until ? { href: `/join/${token}`, label: "Set up my page" } : { href: "#call", label: "Ask for an invite" };
   return (
     <ExploreShell>
       <div className="pt">
@@ -73,8 +73,8 @@ export default async function PartnersPage({ searchParams }: Props) {
               <Link className="b" href={start.href} rel="noreferrer">
                 {start.label}
               </Link>
-              <a className="b w" href="#call">
-                Get a call
+              <a className="b w" href={until ? "#call" : "#app"}>
+                {until ? "Get a call" : "Get the app"}
               </a>
             </div>
             {until ? <p className="pt-until">Your invite works until {until}.</p> : null}

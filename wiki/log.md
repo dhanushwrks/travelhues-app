@@ -59,10 +59,18 @@ Each day shows its first stop; the rest open the app pop-up and never reach the 
 
 `loadTrips` reads `/website/trips` instead of `/stories`: our own trips, then the creators' trips an admin picked. Trips made in the app show too; their stops have no position, so the map shows their places (`Trip.centres`). Without an answer from the API only our own trips show. The app's own pages still read `/stories`.
 
+## [2026-12-24] change | Only trips and places
+
+Sign-in and every page of the first web app are gone; their addresses lead to the home page. Links that the phone app and API send out open a page that leads to the app. Legal pages live on travelhues.in only. Our nine trips are "By Travelhues", without sample creators. Details: [concepts/explore-pages.md](concepts/explore-pages.md).
+
+## [2026-12-24] change | API address
+
+`src/lib/api.ts` uses `https://api.travelhues.in`.
+
 ## [2026-12-24] feature | Page for travel creators
 
 New `/partners` and `/get/[platform]`, linked from the invite email. `public/partners/` holds pictures the email uses: keep their names. The form needs the API with `/callback-requests`, so deploy the API first.
 
 ## [2026-12-24] feature | Creators set up their page at /join/[token]
 
-Four steps in the public theme (`components/partners/join-flow.tsx`, `join.css`, `lib/join.ts`), then congratulations, the app codes and "waiting for approval". It replaces `invite-form.tsx`, which opened the old `/account`. What is typed stays in the browser tab (`sessionStorage`), without the password, so going to Instagram and back loses nothing. Instagram returns to `/join/instagram`. The page is `noindex` and sends no referrer. Needs the API with `/invites/:token/email`: deploy the API first. Rules: `partner-invites` page in the travelhues-api wiki.
+Four steps in the public theme (`components/partners/join-flow.tsx`, `join.css`, `lib/join.ts`), then congratulations, the app codes and "waiting for approval". What is typed stays in the browser tab (`sessionStorage`), without the password, so going to Instagram and back loses nothing. Instagram returns to `/join/instagram`. The page is `noindex` and sends no referrer. Needs the API with `/invites/:token/email`: deploy the API first. Rules: `partner-invites` page in the travelhues-api wiki.

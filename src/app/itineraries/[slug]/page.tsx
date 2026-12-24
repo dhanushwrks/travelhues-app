@@ -7,6 +7,7 @@ import { By, Card, count, Dock, Know, Questions, StructuredData } from "@/compon
 import { ExploreShell } from "@/components/explore/shell";
 import { TripView } from "@/components/explore/trip-view";
 import { SampleBadge } from "@/components/sample-badge";
+import { isOurs } from "@/lib/explore/creators";
 import { centresOf, goesTo, loadEntry, loadTrip, loadTrips, roadsOf, tripCard } from "@/lib/explore/load";
 import { savePitch, takePitch } from "@/lib/explore/pitches";
 import { placeSlug } from "@/lib/explore/places";
@@ -131,7 +132,7 @@ export default async function ItineraryPage({ params }: Props) {
           <div>
             <h2>Start planning your trip with this itinerary</h2>
             <p>
-              {trip.creator.first} has done the hard part. Add your dates and the {trip.days.length} days are yours to change.
+              The hard part is done. Add your dates and the {trip.days.length} days are yours to change.
             </p>
             <AppButton pitch={take}>Start with this itinerary</AppButton>
           </div>
@@ -172,7 +173,7 @@ function graph(trip: Trip) {
       description: trip.about.text.join(" "),
       url,
       // A made-up profile is not an author.
-      provider: isSampleCreator(trip.creator.username) ? organization : { "@type": "Person", name: trip.creator.name, url: `${siteUrl}/creators/${trip.creator.username}` },
+      provider: isOurs(trip.creator) || isSampleCreator(trip.creator.username) ? organization : { "@type": "Person", name: trip.creator.name, url: `${siteUrl}/creators/${trip.creator.username}` },
       itinerary: {
         "@type": "ItemList",
         itemListElement: trip.days

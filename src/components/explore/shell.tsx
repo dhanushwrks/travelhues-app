@@ -5,7 +5,6 @@ import Link from "next/link";
 import { ActionsProvider, AppButton } from "@/components/explore/actions";
 import { loadPlaces, loadTrips } from "@/lib/explore/load";
 import { planPitch } from "@/lib/explore/pitches";
-import { getSession, homeForRole } from "@/lib/session";
 import { disclosure } from "@/lib/site";
 import "./explore.css";
 
@@ -14,7 +13,7 @@ const body = Geist({ subsets: ["latin"], variable: "--font-body" });
 
 /** The frame of the public pages: header, footer, and the pop-ups every button can open. */
 export async function ExploreShell({ children }: { children: React.ReactNode }) {
-  const [session, trips, places] = await Promise.all([getSession(), loadTrips(), loadPlaces()]);
+  const [trips, places] = await Promise.all([loadTrips(), loadPlaces()]);
   return (
     <div className={`web ${head.variable} ${body.variable}`}>
       <ActionsProvider>
@@ -26,7 +25,6 @@ export async function ExploreShell({ children }: { children: React.ReactNode }) 
             <nav className="site-nav" aria-label="Main">
               <Link href="/itineraries">Trips</Link>
               <Link href="/places">Places</Link>
-              {session ? <Link href={homeForRole(session.role)}>My Travelhues</Link> : null}
             </nav>
             <AppButton pitch={planPitch} className="b s">
               Plan a trip

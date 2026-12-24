@@ -412,13 +412,13 @@ function Steps({ token, invite, countries, back, onDone }: { token: string; invi
                 <input type="checkbox" required />
                 <span>
                   I agree to the{" "}
-                  <Link href="/terms" target="_blank">
+                  <a href="https://travelhues.in/terms" target="_blank" rel="noreferrer">
                     Terms
-                  </Link>{" "}
+                  </a>{" "}
                   and the{" "}
-                  <Link href="/privacy" target="_blank">
+                  <a href="https://travelhues.in/privacy" target="_blank" rel="noreferrer">
                     Privacy policy
-                  </Link>
+                  </a>
                 </span>
               </label>
             </>

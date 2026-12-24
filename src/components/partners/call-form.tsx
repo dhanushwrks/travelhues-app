@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 import { apiBase } from "@/lib/api";
@@ -139,7 +138,7 @@ export function CallForm({ invite }: { invite: string }) {
       <label className="full tick">
         <input type="checkbox" name="consent" required />
         <span>
-          Travelhues may call and email me about joining. <Link href="/privacy">Privacy policy</Link>
+          Travelhues may call and email me about joining. <a href="https://travelhues.in/privacy" target="_blank" rel="noreferrer">Privacy policy</a>
         </span>
       </label>
       <p className="bad full" role="alert">

@@ -4,13 +4,13 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Travelhues",
     short_name: "Travelhues",
-    description: "Stories, finds, and day-by-day itineraries.",
+    description: "Day-by-day travel itineraries with maps.",
     id: "/",
     start_url: "/",
     scope: "/",
-    display: "standalone",
-    background_color: "#d5e3e6",
-    theme_color: "#e12e2f",
+    display: "browser",
+    background_color: "#f0eeea",
+    theme_color: "#f0eeea",
     lang: "en",
     categories: ["travel"],
     icons: [

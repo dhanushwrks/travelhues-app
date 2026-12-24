@@ -59,7 +59,7 @@ export function Hero({ places }: { places: SearchPlace[] }) {
               {place.line} <Link href={`/places/${place.slug}`}>See {place.name} trips</Link>
             </>
           ) : (
-            "Find day-by-day trips made by travel creators, and open their storefronts."
+            "Read day-by-day trips with a map, times and what to book."
           )}
         </p>
         <SearchBox places={places} />
