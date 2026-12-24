@@ -60,7 +60,7 @@ const scenes = [
         <div className="card">
           <Picture src="/explore/kyoto-wide.svg" className="cov" eager />
           <div className="who">
-            <Picture src="/explore/face-mira-sen.svg" eager />
+            <Picture src="/partners/face.svg" eager />
             <small>@mira-sen · From India</small>
             <b className="hl">Courtyards, markets and long meals</b>
             <small>I write about courtyards, markets, and the meal that makes a city stay with you.</small>
