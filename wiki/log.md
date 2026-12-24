@@ -62,3 +62,7 @@ Each day shows its first stop; the rest open the app pop-up and never reach the 
 ## [2026-12-24] change | Only trips and places
 
 Sign-in and every page of the first web app are gone; their addresses lead to the home page. Links that the phone app and API send out open a page that leads to the app. Legal pages live on travelhues.in only. Our nine trips are "By Travelhues", without sample creators. Details: [concepts/explore-pages.md](concepts/explore-pages.md).
+
+## [2026-12-24] change | API address
+
+`src/lib/api.ts` uses `https://api.travelhues.in`.
