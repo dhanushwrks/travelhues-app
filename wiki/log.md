@@ -74,3 +74,7 @@ New `/partners` and `/get/[platform]`, linked from the invite email. `public/par
 ## [2026-12-24] feature | Creators set up their page at /join/[token]
 
 Four steps in the public theme (`components/partners/join-flow.tsx`, `join.css`, `lib/join.ts`), then congratulations, the app codes and "waiting for approval". What is typed stays in the browser tab (`sessionStorage`), without the password, so going to Instagram and back loses nothing. Instagram returns to `/join/instagram`. The page is `noindex` and sends no referrer. Needs the API with `/invites/:token/email`: deploy the API first. Rules: `partner-invites` page in the travelhues-api wiki.
+
+## [2026-12-26] feature | "We grow as you grow" on /partners
+
+A red card after the demo: free to join, a share only of what is sold, own affiliate links earn for the creator. The invite email and travelhues.in say the same.
