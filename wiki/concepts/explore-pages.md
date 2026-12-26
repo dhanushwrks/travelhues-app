@@ -7,7 +7,7 @@ The whole site. A visitor can search a destination and read a trip on a map. Any
 | `/` | Home |
 | `/itineraries`, `/itineraries/[slug]` | All trips, and one trip with its map, days, entry facts and questions |
 | `/places`, `/places/[slug]` | All places, and one place. `/places?q=` handles a search with no match |
-| `/partners` | For travel creators: a phone that shows a creator page (`phone-demo.tsx`, made-up creator), what both sides get, early access, app codes, a form to ask for a call. `?invite=` adds the button that opens the account, and keeps the address from other sites |
+| `/partners` | For travel creators: a phone that shows a creator page (`phone-demo.tsx`, made-up creator), "We grow as you grow" (same promise as the invite email and travelhues.in), what both sides get, early access, app codes, a form to ask for a call. `?invite=` adds the button that opens the account, and keeps the address from other sites |
 | `/join/[token]` | A creator's invite: email, about you, accounts, last step, then congratulations and the app codes. Not for search engines. `/join/instagram` is where Instagram sends them back |
 | `/get/android`, `/get/ios` | Where the QR codes point: the store page when `NEXT_PUBLIC_PLAY_STORE_URL` or `NEXT_PUBLIC_APP_STORE_URL` is set, else `/partners#app` |
 | `/creators/[username]` | A creator with a trip picked in the admin panel. Our own trips say "By Travelhues" and have no such page |

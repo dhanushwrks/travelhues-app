@@ -50,6 +50,11 @@ const forYou = [
   ["Your affiliate links stay yours", "Paste the links you already have. We count the views and taps so you know what works."],
   ["Help with the first one", "You join before launch, so we have time to set up your page and first trip with you."],
 ];
+const growing = [
+  ["Free to join", "Setting up your page costs nothing."],
+  ["No sale, nothing to pay", "We keep a share only when a traveller buys from you."],
+  ["Your links earn for you", "What your own affiliate links earn is all yours."],
+];
 const forTravellers = [
   ["Plans from someone who went", "Real days in a real order, from a person they already follow."],
   ["Easy to make their own", "They put in their dates, move a day, and share it with the people going."],
@@ -84,6 +89,17 @@ export default async function PartnersPage({ searchParams }: Props) {
 
         <section className="p in" aria-labelledby="pt-demo">
           <PhoneDemo />
+        </section>
+
+        <section className="p in" aria-labelledby="pt-grow">
+          <div className="pt-grow">
+            <div>
+              <h2 id="pt-grow">We grow as you grow</h2>
+              <p>When you do well, we do well.</p>
+            </div>
+            <Rising />
+            <Points items={growing} />
+          </div>
         </section>
 
         <section className="p in pt-good">
@@ -143,6 +159,20 @@ export default async function PartnersPage({ searchParams }: Props) {
         </section>
       </div>
     </ExploreShell>
+  );
+}
+
+/** Two lines that rise together: ours follows theirs. */
+function Rising() {
+  return (
+    <svg viewBox="0 0 420 260" fill="none" aria-hidden="true">
+      <path d="M8 236C120 226 214 196 284 128S378 48 396 40" />
+      <path d="M8 252C130 246 226 222 298 158S386 88 404 80" />
+      <circle cx="396" cy="40" r="9"/>
+      <circle cx="404" cy="80" r="9"/>
+      <text x="374" y="38" textAnchor="end">You</text>
+      <text x="420" y="166" textAnchor="end">Travelhues</text>
+    </svg>
   );
 }
 
