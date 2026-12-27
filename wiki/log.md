@@ -78,3 +78,7 @@ Four steps in the public theme (`components/partners/join-flow.tsx`, `join.css`,
 ## [2026-12-26] feature | "We grow as you grow" on /partners
 
 A red card after the demo: free to join, a share only of what is sold, own affiliate links earn for the creator. The invite email and travelhues.in say the same.
+
+## [2026-12-27] lint | Ecosystem and glossary
+
+The ecosystem page has the landing page and says what this site is now. The glossary says which terms this site still uses, since the first web app was removed on 2026-12-24.

@@ -7,7 +7,7 @@ Catalog of compiled knowledge. Update on every ingest or new page.
 | Page | Summary |
 |------|---------|
 | [overview.md](overview.md) | Repo purpose, run commands, code map |
-| [ecosystem.md](ecosystem.md) | Three-repo layout and integration |
+| [ecosystem.md](ecosystem.md) | How the five repos connect |
 | [SCHEMA.md](SCHEMA.md) | Wiki conventions and workflows |
 
 ## Concepts
