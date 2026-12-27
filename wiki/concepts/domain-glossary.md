@@ -1,6 +1,6 @@
 # Domain glossary (app)
 
-Shared product terms used in UI and `src/lib/types.ts`. API persistence details: **travelhues-api** wiki.
+Shared product terms. This site only shows trips, places, creators and the partner page ([explore-pages.md](explore-pages.md)); hues, studio, storefront, listings and a traveller's trips belonged to the first web app, removed on 2026-12-24, and live on in the API and the phone app. API persistence details: **travelhues-api** wiki.
 
 | Term | Meaning |
 |------|---------|
