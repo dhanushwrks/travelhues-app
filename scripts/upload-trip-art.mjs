@@ -9,6 +9,8 @@
  * Make and upload them, with the API's key file:
  *   node --env-file=../travelhues-api/.env scripts/upload-trip-art.mjs --upload
  *
+ * Name places after --upload to send only those: --upload dubai istanbul
+ *
  * Addresses: {SUPABASE_URL}/storage/v1/object/public/trip-art/{place}.webp
  * and {place}-wide.webp. "any.webp" suits a place without a drawing.
  */
@@ -54,10 +56,12 @@ if (process.argv.includes("--upload")) {
     const answer = await made.text();
     if (!/already exists|duplicate/i.test(answer)) throw new Error(`Could not make the bucket: ${answer}`);
   }
-  for (const { file, image } of files) {
+  const only = process.argv.slice(process.argv.indexOf("--upload") + 1);
+  const chosen = files.filter(({ file }) => !only.length || only.includes(file.replace(/(-wide)?\.webp$/, "")));
+  for (const { file, image } of chosen) {
     const sent = await call(`object/${bucket}/${file}`, { method: "POST", headers: { "Content-Type": "image/webp", "Cache-Control": "max-age=86400", "x-upsert": "true" }, body: image });
     if (!sent.ok) throw new Error(`${file} did not upload: ${await sent.text()}`);
   }
   const check = await fetch(`${url}/storage/v1/object/public/${bucket}/krabi.webp`);
-  console.log(`Uploaded ${files.length} pictures. Public check: ${check.status} ${check.headers.get("content-type")}`);
+  console.log(`Uploaded ${chosen.length} pictures. Public check: ${check.status} ${check.headers.get("content-type")}`);
 }
